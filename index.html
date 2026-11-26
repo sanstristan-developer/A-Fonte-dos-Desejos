@@ -194,15 +194,18 @@
         </button>
       </nav>
 
-      <!-- Status de Créditos & Botão Lançar Desejo (Sempre visível e adaptado ao polegar) -->
+      <!-- Botão de Perfil do Usuário (Substituiu o antigo botão de lançar desejo) -->
       <div class="flex items-center gap-2 shrink-0">
         <div class="hidden lg:flex flex-col items-end text-right">
-          <span class="text-[11px] uppercase tracking-wider text-pearl-200/60">Seus Créditos</span>
-          <span id="header-credits-label" class="text-xs font-bold text-gold-400">1 desejo disponível</span>
+          <span class="text-[11px] uppercase tracking-wider text-pearl-200/60">Conta Ativa</span>
+          <span id="header-user-name-label" class="text-xs font-bold text-gold-400 max-w-[160px] truncate">Você (Viajante da Fonte)</span>
         </div>
-        <button onclick="openCreateWishModal()" class="gold-gradient-btn min-h-[44px] px-3.5 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 sm:gap-2 shadow-lg">
-          <span>+ Lançar<span class="hidden sm:inline"> Desejo</span></span>
-          <span id="header-credits-pill" class="px-2 py-0.5 rounded-full bg-night-950/90 text-gold-300 text-xs font-extrabold">1</span>
+        <button onclick="openProfileModal()" aria-label="Perfil do usuário" class="min-h-[44px] px-2.5 sm:px-3.5 py-1.5 rounded-2xl bg-night-900/95 hover:bg-night-800 border border-gold-500/35 hover:border-gold-400 transition-all flex items-center gap-2 shadow-lg group">
+          <div id="header-user-avatar-container" class="w-8 h-8 rounded-full bg-gradient-to-br from-gold-400 to-amber-600 text-night-950 font-bold flex items-center justify-center text-xs overflow-hidden shrink-0 border border-gold-300/60">
+            <span id="header-user-initial">V</span>
+            <img id="header-user-avatar-img" src="" alt="Foto de perfil" class="hidden w-full h-full object-cover" />
+          </div>
+          <span class="text-xs sm:text-sm font-bold text-pearl-50 group-hover:text-gold-300 transition-colors">Perfil</span>
         </button>
       </div>
     </div>
@@ -245,7 +248,8 @@
         <div class="absolute -right-12 -top-12 w-48 sm:w-56 h-48 sm:h-56 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
         <div class="absolute -left-12 -bottom-12 w-48 sm:w-56 h-48 sm:h-56 rounded-full bg-sky-500/10 blur-3xl pointer-events-none"></div>
 
-        
+        <div class="relative z-10 space-y-4">
+          <div class="space-y-2">
             <h2 class="font-serif text-xl sm:text-3xl lg:text-4xl font-bold text-pearl-50 leading-tight">
               Jogue uma moeda na Fonte, <span class="text-gold-400">desbloqueie seu pedido.</span>
             </h2>
@@ -254,17 +258,23 @@
             </p>
           </div>
 
-                  </div>
+          <!-- Botão de Publicar Novo Desejo posicionado abaixo das duas frases -->
+          <div class="pt-1 flex flex-wrap items-center gap-3">
+            <button onclick="openCreateWishModal()" class="w-full sm:w-auto gold-gradient-btn min-h-[48px] px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-lg">
+              <span>Lançar Novo Desejo</span>
+              <span id="header-credits-pill" class="px-2.5 py-0.5 rounded-full bg-night-950/90 text-gold-300 text-xs font-extrabold">1</span>
+            </button>
+          </div>
+        </div>
       </div>
 
-      <!-- Legenda da Curadoria dos 4 Perfis (Faixa Horizontal Deslizável no Mobile) -->
+      <!-- Legenda da Curadoria dos 4 Perfis -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between gap-2 px-0.5">
           <h3 class="font-serif text-base sm:text-xl font-semibold text-pearl-50">Águas Atuais da Fonte</h3>
           <span class="text-[11px] sm:text-xs px-2.5 py-1 rounded-full bg-night-800 text-gold-300 border border-gold-500/20 font-medium">4 em destaque</span>
         </div>
-
-            </div>
+      </div>
 
       <!-- Grid dos 4 Desejos (Regra Estrita de 4 Cards) -->
       <div id="fountain-feed-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
@@ -775,6 +785,88 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL 5 (BOTTOM SHEET NO MOBILE): PERFIL E CONFIGURAÇÕES DA CONTA ==================== -->
+  <div id="modal-profile" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-night-950/80 backdrop-blur-sm">
+    <div class="glass-card rounded-t-3xl sm:rounded-3xl max-w-md w-full p-5 sm:p-7 pb-safe space-y-5 relative border-t sm:border border-gold-500/40 max-h-[90vh] overflow-y-auto animate-sheet-up">
+      <!-- Handle Bar -->
+      <div class="w-12 h-1.5 rounded-full bg-night-700 mx-auto sm:hidden mb-1"></div>
+
+      <button onclick="closeModal('modal-profile')" aria-label="Fechar perfil" class="absolute top-4 sm:top-5 right-4 sm:right-5 min-w-[44px] min-h-[44px] rounded-full bg-night-800 hover:bg-night-700 text-pearl-200 flex items-center justify-center text-base">✕</button>
+
+      <div class="space-y-1 pr-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Configurações da Conta</span>
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-pearl-50">Perfil do Usuário</h3>
+      </div>
+
+      <!-- Pré-visualização do Avatar e Upload de Foto -->
+      <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-night-900/90 border border-night-700">
+        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-gold-400 to-amber-600 text-night-950 font-serif font-bold flex items-center justify-center text-2xl overflow-hidden shrink-0 border-2 border-gold-400/60 shadow-inner">
+          <span id="profile-modal-initial">V</span>
+          <img id="profile-modal-avatar-img" src="" alt="Avatar do usuário" class="hidden w-full h-full object-cover" />
+        </div>
+        <div class="space-y-1.5 min-w-0 flex-1">
+          <p id="profile-modal-preview-name" class="text-sm font-bold text-pearl-50 truncate">Você (Viajante da Fonte)</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="cursor-pointer min-h-[36px] px-3 py-1.5 rounded-xl bg-night-800 hover:bg-night-700 border border-gold-500/30 text-xs font-semibold text-gold-300 inline-flex items-center gap-1.5 transition">
+              <span>📷 Escolher Foto</span>
+              <input type="file" accept="image/*" onchange="handleProfileFileUpload(event)" class="sr-only" />
+            </label>
+            <button type="button" onclick="clearProfileAvatar()" class="min-h-[36px] px-2.5 py-1.5 rounded-xl bg-night-800/70 hover:bg-night-700 text-[11px] text-pearl-200/75 transition">
+              Remover
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulário de Dados do Usuário -->
+      <form onsubmit="saveUserProfile(event)" class="space-y-3.5">
+        <div>
+          <label for="profile-name-input" class="text-xs text-pearl-200/80 block mb-1">Nome / Apelido na Fonte</label>
+          <input id="profile-name-input" type="text" required maxlength="50" oninput="previewProfileChanges()" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-night-950 border border-night-700 text-base sm:text-sm text-pearl-50 focus:outline-none focus:border-gold-400" />
+        </div>
+
+        <div>
+          <label for="profile-avatar-url-input" class="text-xs text-pearl-200/80 block mb-1">URL da Foto de Perfil (opcional)</label>
+          <input id="profile-avatar-url-input" type="url" placeholder="https://..." oninput="previewProfileChanges()" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-night-950 border border-night-700 text-base sm:text-xs text-pearl-50 focus:outline-none focus:border-gold-400" />
+        </div>
+
+        <button type="submit" class="w-full min-h-[46px] gold-gradient-btn py-3 rounded-2xl font-bold text-sm shadow-lg">
+          💾 Salvar Alterações do Perfil
+        </button>
+      </form>
+
+      <!-- Ações da Conta: Sair e Excluir -->
+      <div class="pt-3 border-t border-night-800 space-y-2.5">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-pearl-200/55 block">Gerenciamento de Acesso</span>
+
+        <button type="button" onclick="logoutUserAccount()" class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-night-800 hover:bg-night-700 border border-night-700 text-xs sm:text-sm font-semibold text-pearl-100 flex items-center justify-center gap-2 transition">
+          <span>🚪 Sair da Conta</span>
+        </button>
+
+        <div id="delete-account-step1">
+          <button type="button" onclick="toggleDeleteAccountConfirm(true)" class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-rose-950/40 hover:bg-rose-950/70 border border-rose-500/35 text-xs sm:text-sm font-semibold text-rose-300 flex items-center justify-center gap-2 transition">
+            <span>🗑️ Excluir Conta</span>
+          </button>
+        </div>
+
+        <!-- Confirmação em duas etapas para exclusão definitiva -->
+        <div id="delete-account-confirm-box" class="hidden p-3.5 rounded-2xl bg-rose-950/60 border border-rose-500/50 space-y-3">
+          <p class="text-xs text-rose-100 leading-relaxed">
+            <strong>Tem certeza?</strong> Todos os seus desejos publicados, créditos e histórico serão removidos permanentemente da Fonte.
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="toggleDeleteAccountConfirm(false)" class="min-h-[40px] px-3 py-2 rounded-xl bg-night-900 hover:bg-night-800 text-xs font-semibold text-pearl-200">
+              Cancelar
+            </button>
+            <button type="button" onclick="confirmDeleteAccount()" class="min-h-[40px] px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white shadow">
+              Confirmar Exclusão
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== SCRIPT DA APLICAÇÃO ==================== -->
   <script>
     // Constantes de Regras de Negócio
@@ -785,6 +877,10 @@
     const state = {
       activeTab: 'fonte',
       fulfilledFilter: 'all',
+      userProfile: {
+        name: 'Você (Viajante da Fonte)',
+        avatar: ''
+      },
       userCredits: [
         { id: 'cred-init', donatedAmount: 10.00, initialImpressions: 1200 }
       ],
@@ -1288,8 +1384,10 @@
                 <!-- Autor e Categoria -->
                 <div class="flex items-center justify-between gap-2 text-xs">
                   <div class="flex items-center gap-2 min-w-0">
-                    <div class="w-7 h-7 rounded-full bg-gradient-to-br from-gold-400 to-amber-600 text-night-950 font-bold flex items-center justify-center text-xs shrink-0">
-                      ${wish.author.charAt(0).toUpperCase()}
+                    <div class="w-7 h-7 rounded-full bg-gradient-to-br from-gold-400 to-amber-600 text-night-950 font-bold flex items-center justify-center text-xs shrink-0 overflow-hidden">
+                      ${wish.isUserOwned && state.userProfile.avatar
+                        ? `<img src="${state.userProfile.avatar}" alt="${wish.author}" class="w-full h-full object-cover" />`
+                        : wish.author.charAt(0).toUpperCase()}
                     </div>
                     <span class="font-medium text-pearl-200 truncate">${wish.author}</span>
                     ${wish.isUserOwned ? '<span class="px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-300 text-[10px] font-bold shrink-0">Seu</span>' : ''}
@@ -1337,13 +1435,13 @@
                 ` : `
                   <div class="p-3.5 rounded-2xl bg-purple-950/30 border border-purple-500/25 flex flex-wrap items-center justify-between gap-1 text-xs text-purple-200/90">
                     <span>Pedido não financeiro</span>
-                    <span class="font-semibold">${wish.donationsCount} moeda(s) em apoio</span>
+                    <span class="font-semibold">Boas energias &amp; apoio</span>
                   </div>
                 `}
               </div>
             </div>
 
-            <!-- Rodapé de Interações Sociais e Doação (Mobile-First: Botões >= 44px e CTA full-width no mobile) -->
+            <!-- Rodapé de Interações Sociais e Doação -->
             <div class="px-4 sm:px-6 pb-4 sm:pb-6 pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-t border-night-800/80">
               <div class="grid grid-cols-3 sm:flex items-center gap-2">
                 <button onclick="toggleLike('${wish.id}')" class="min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition ${wish.likedByMe ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' : 'bg-night-800/90 hover:bg-night-700 text-pearl-200'}">
@@ -1360,9 +1458,11 @@
                 </button>
               </div>
 
-              <button onclick="openDonateModal('${wish.id}')" class="w-full sm:w-auto min-h-[46px] gold-gradient-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow">
-                <span>🪙 Doar / Jogar Moeda</span>
-              </button>
+              ${!isSymbolic ? `
+                <button onclick="openDonateModal('${wish.id}')" class="w-full sm:w-auto min-h-[46px] gold-gradient-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow">
+                  <span>🪙 Doar / Jogar Moeda</span>
+                </button>
+              ` : ''}
             </div>
           </article>
         `;
@@ -1435,7 +1535,7 @@
       const wish = state.wishes.find(w => w.id === state.selectedWishIdForComments);
       if (!wish) return;
 
-      wish.comments.push({ author: 'Você', text });
+      wish.comments.push({ author: state.userProfile.name, text });
       input.value = '';
       renderCommentsList(wish);
       renderFountainFeed();
@@ -1552,6 +1652,7 @@
       } else {
         noCreditsBanner.classList.add('hidden');
         form.classList.remove('hidden');
+        document.getElementById('wish-author-input').value = state.userProfile.name;
         const nextCredit = state.userCredits[0];
         document.getElementById('create-wish-boost-display').textContent =
           `+${nextCredit.initialImpressions.toLocaleString('pt-BR')} impressões (${formatBRL(nextCredit.donatedAmount)})`;
@@ -1586,7 +1687,7 @@
       }
 
       const type = document.querySelector('input[name="wishType"]:checked').value;
-      const author = document.getElementById('wish-author-input').value.trim() || 'Viajante da Fonte';
+      const author = document.getElementById('wish-author-input').value.trim() || state.userProfile.name;
       const title = document.getElementById('wish-title-input').value.trim();
       const description = document.getElementById('wish-desc-input').value.trim();
       const image = document.getElementById('wish-image-input').value.trim();
@@ -1631,6 +1732,145 @@
       triggerCoinSplashAnimation();
       switchTab('fonte');
       showToast('Seu desejo foi lançado nas águas da Fonte com sucesso!', 'success');
+    }
+
+    // ==================== PERFIL E CONFIGURAÇÕES DO USUÁRIO ====================
+
+    function openProfileModal() {
+      document.getElementById('profile-name-input').value = state.userProfile.name;
+      document.getElementById('profile-avatar-url-input').value = state.userProfile.avatar.startsWith('data:') ? '' : state.userProfile.avatar;
+      updateAvatarVisuals(
+        state.userProfile.name,
+        state.userProfile.avatar,
+        'profile-modal-initial',
+        'profile-modal-avatar-img'
+      );
+      document.getElementById('profile-modal-preview-name').textContent = state.userProfile.name;
+      toggleDeleteAccountConfirm(false);
+      openModal('modal-profile');
+    }
+
+    function updateAvatarVisuals(name, avatarUrl, initialId, imgId) {
+      const initialEl = document.getElementById(initialId);
+      const imgEl = document.getElementById(imgId);
+      const cleanName = (name || 'V').trim();
+
+      if (initialEl) {
+        initialEl.textContent = cleanName.charAt(0).toUpperCase();
+      }
+      if (imgEl) {
+        if (avatarUrl) {
+          imgEl.src = avatarUrl;
+          imgEl.classList.remove('hidden');
+          if (initialEl) initialEl.classList.add('hidden');
+        } else {
+          imgEl.src = '';
+          imgEl.classList.add('hidden');
+          if (initialEl) initialEl.classList.remove('hidden');
+        }
+      }
+    }
+
+    function previewProfileChanges() {
+      const nameVal = document.getElementById('profile-name-input').value.trim() || 'Viajante da Fonte';
+      const urlVal = document.getElementById('profile-avatar-url-input').value.trim();
+      const activeAvatar = urlVal || (state.userProfile.avatar.startsWith('data:') ? state.userProfile.avatar : '');
+
+      document.getElementById('profile-modal-preview-name').textContent = nameVal;
+      updateAvatarVisuals(nameVal, activeAvatar, 'profile-modal-initial', 'profile-modal-avatar-img');
+    }
+
+    function handleProfileFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
+        state.userProfile.avatar = dataUrl;
+        document.getElementById('profile-avatar-url-input').value = '';
+        const nameVal = document.getElementById('profile-name-input').value.trim() || state.userProfile.name;
+        updateAvatarVisuals(nameVal, dataUrl, 'profile-modal-initial', 'profile-modal-avatar-img');
+        showToast('Foto carregada! Clique em "Salvar Alterações do Perfil" para confirmar.', 'gold');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearProfileAvatar() {
+      state.userProfile.avatar = '';
+      document.getElementById('profile-avatar-url-input').value = '';
+      const nameVal = document.getElementById('profile-name-input').value.trim() || state.userProfile.name;
+      updateAvatarVisuals(nameVal, '', 'profile-modal-initial', 'profile-modal-avatar-img');
+    }
+
+    function saveUserProfile(e) {
+      e.preventDefault();
+      const newName = document.getElementById('profile-name-input').value.trim() || 'Viajante da Fonte';
+      const urlInput = document.getElementById('profile-avatar-url-input').value.trim();
+
+      state.userProfile.name = newName;
+      if (urlInput) {
+        state.userProfile.avatar = urlInput;
+      }
+
+      // Atualiza o nome do autor nos desejos pertencentes ao usuário
+      state.wishes.forEach(w => {
+        if (w.isUserOwned) {
+          w.author = newName;
+        }
+      });
+
+      addActivityLog(`Você atualizou os dados do seu perfil para "${newName}".`, 'info');
+      updateHeaderAndStats();
+      renderFountainFeed();
+      if (state.activeTab === 'painel') renderUserDashboard();
+      if (state.activeTab === 'realizados') renderFulfilledHistory();
+
+      closeModal('modal-profile');
+      showToast('Dados do perfil atualizados com sucesso!', 'success');
+    }
+
+    function logoutUserAccount() {
+      closeModal('modal-profile');
+      showToast('Sessão encerrada com segurança. Até breve nas águas da Fonte!', 'warning');
+      setTimeout(() => {
+        state.userProfile.name = 'Visitante da Fonte';
+        state.userProfile.avatar = '';
+        updateHeaderAndStats();
+        switchTab('fonte');
+      }, 600);
+    }
+
+    function toggleDeleteAccountConfirm(show) {
+      const step1 = document.getElementById('delete-account-step1');
+      const confirmBox = document.getElementById('delete-account-confirm-box');
+      if (show) {
+        step1.classList.add('hidden');
+        confirmBox.classList.remove('hidden');
+      } else {
+        step1.classList.remove('hidden');
+        confirmBox.classList.add('hidden');
+      }
+    }
+
+    function confirmDeleteAccount() {
+      state.wishes = state.wishes.filter(w => !w.isUserOwned);
+      state.userCredits = [];
+      state.totalDonatedByUser = 0;
+      state.totalWithdrawnNet = 0;
+      state.activityLogs = [];
+      state.userProfile = {
+        name: 'Conta Excluída (Visitante)',
+        avatar: ''
+      };
+
+      closeModal('modal-profile');
+      updateHeaderAndStats();
+      renderFountainFeed();
+      renderFulfilledHistory();
+      renderUserDashboard();
+      switchTab('fonte');
+      showToast('Sua conta e todos os seus desejos foram excluídos permanentemente.', 'danger');
     }
 
     // ==================== PAINEL DO USUÁRIO: SAQUES, SIMULAÇÃO DE 6 MESES E SIMBÓLICOS ====================
@@ -1737,7 +1977,7 @@
                 `}
               </div>
 
-              <!-- Simulador de Inatividade de 6 Meses (Botões com área de toque confortável >= 40px) -->
+              <!-- Simulador de Inatividade de 6 Meses -->
               <div class="pt-3 border-t border-night-800 space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
                   <span class="text-pearl-200/70">Prazo sem atividade:</span>
@@ -1746,7 +1986,6 @@
                 <div class="w-full h-2 rounded-full bg-night-800 overflow-hidden">
                   <div class="h-full ${barColor} transition-all duration-300" style="width: ${monthsPct}%"></div>
                 </div>
-                                </div>
               </div>
             </div>
           `;
@@ -1929,8 +2168,10 @@
 
                 <div class="flex items-center justify-between gap-2 text-xs">
                   <div class="flex items-center gap-2 min-w-0">
-                    <div class="w-7 h-7 rounded-full bg-gradient-to-br from-emerald-400 to-gold-400 text-night-950 font-bold flex items-center justify-center text-xs shrink-0">
-                      ${wish.author.charAt(0).toUpperCase()}
+                    <div class="w-7 h-7 rounded-full bg-gradient-to-br from-emerald-400 to-gold-400 text-night-950 font-bold flex items-center justify-center text-xs shrink-0 overflow-hidden">
+                      ${wish.isUserOwned && state.userProfile.avatar
+                        ? `<img src="${state.userProfile.avatar}" alt="${wish.author}" class="w-full h-full object-cover" />`
+                        : wish.author.charAt(0).toUpperCase()}
                     </div>
                     <span class="font-semibold text-pearl-100 truncate">${wish.author}</span>
                     ${wish.isUserOwned ? '<span class="px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-300 text-[10px] font-bold shrink-0">Seu</span>' : ''}
@@ -1989,6 +2230,18 @@
         headerLabel.textContent = creditsCount === 1 ? '1 desejo disponível' : `${creditsCount} desejos disponíveis`;
       }
 
+      // Atualiza nome e foto do usuário no cabeçalho
+      const headerUserNameEl = document.getElementById('header-user-name-label');
+      if (headerUserNameEl) {
+        headerUserNameEl.textContent = state.userProfile.name;
+      }
+      updateAvatarVisuals(
+        state.userProfile.name,
+        state.userProfile.avatar,
+        'header-user-initial',
+        'header-user-avatar-img'
+      );
+
       const fulfilledCount = state.wishes.filter(w => w.fulfilled).length;
       document.getElementById('badge-desk-fulfilled').textContent = fulfilledCount;
       document.getElementById('badge-mob-fulfilled').textContent = fulfilledCount;
@@ -2029,7 +2282,7 @@
     }
 
     window.addEventListener('click', (e) => {
-      ['modal-donate', 'modal-create-wish', 'modal-comments', 'modal-fulfill'].forEach(id => {
+      ['modal-donate', 'modal-create-wish', 'modal-comments', 'modal-fulfill', 'modal-profile'].forEach(id => {
         const modal = document.getElementById(id);
         if (e.target === modal) closeModal(id);
       });
