@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>A Fonte dos Desejos — Doe Esperança, Receba Possibilidades</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cinzel"', 'serif'],
+          },
+          colors: {
+            night: {
+              950: '#060B19',
+              900: '#0B132B',
+              800: '#1C2541',
+              700: '#2A365C',
+            },
+            gold: {
+              300: '#FDE68A',
+              400: '#FBBF24',
+              500: '#D4AF37',
+              600: '#B48E24',
+            },
+            pearl: {
+              50: '#FDFBF7',
+              100: '#F7F3E8',
+              200: '#EAE2CE',
+            }
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'ripple': 'ripple 1.4s cubic-bezier(0, 0.2, 0.8, 1) forwards',
+            'coin-drop': 'coinDrop 1.2s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards',
+            'sheet-up': 'sheetUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            ripple: {
+              '0%': { transform: 'scale(0.2)', opacity: '0.9' },
+              '100%': { transform: 'scale(3.2)', opacity: '0' },
+            },
+            coinDrop: {
+              '0%': { transform: 'translateY(-120px) rotateY(0deg) scale(1.1)', opacity: '1' },
+              '70%': { transform: 'translateY(20px) rotateY(720deg) scale(0.85)', opacity: '1' },
+              '100%': { transform: 'translateY(45px) rotateY(900deg) scale(0.3)', opacity: '0' },
+            },
+            sheetUp: {
+              '0%': { transform: 'translateY(100%)', opacity: '0.7' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #060B19;
+      color: #FDFBF7;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(28, 37, 65, 0.75) 0%, transparent 60%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(28, 37, 65, 0.82), rgba(11, 19, 43, 0.94));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+    }
+    .glass-card:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+    .gold-gradient-btn {
+      background: linear-gradient(135deg, #E5C158 0%, #D4AF37 50%, #B48E24 100%);
+      color: #060B19;
+      transition: all 0.2s ease;
+    }
+    .gold-gradient-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -4px rgba(212, 175, 55, 0.45);
+    }
+    .gold-gradient-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .gold-gradient-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    /* Safe areas para dispositivos móveis com notch / barra de gestos */
+    .pb-safe {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+    .pt-safe {
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+    /* Esconder barra de rolagem em trilhos horizontais mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Scrollbar desktop discreta */
+    @media (min-width: 768px) {
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0B132B;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #2A365C;
+        border-radius: 999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #D4AF37;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-night-950">
+
+  <!-- Efeito Visual Global de Moeda Caindo na Fonte -->
+  <div id="coin-animation-overlay" class="fixed inset-0 pointer-events-none z-50 hidden items-center justify-center">
+    <div class="relative flex flex-col items-center justify-center">
+      <!-- Moeda Dourada -->
+      <div id="animated-coin" class="w-16 h-16 rounded-full bg-gradient-to-tr from-gold-600 via-gold-300 to-gold-500 border-2 border-pearl-50 shadow-[0_0_30px_rgba(251,191,36,0.9)] flex items-center justify-center text-night-950 font-serif font-bold text-xl">
+        R$
+      </div>
+      <!-- Ondas na água -->
+      <div class="mt-6 relative flex items-center justify-center">
+        <div class="absolute w-24 h-8 rounded-[100%] border-2 border-sky-300/70 animate-ripple"></div>
+        <div class="absolute w-24 h-8 rounded-[100%] border border-gold-300/70 animate-ripple" style="animation-delay: 0.25s;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container de Notificações Toast (Topo no mobile para não conflitar com a Bottom Bar, canto inferior no desktop) -->
+  <div id="toast-container" class="fixed top-16 md:top-auto md:bottom-5 inset-x-0 md:left-auto md:right-5 z-50 flex flex-col items-center md:items-end gap-2 max-w-md md:max-w-sm w-full mx-auto md:mx-0 px-3 sm:px-0 pointer-events-none"></div>
+
+  <!-- ==================== CABEÇALHO SUPERIOR COMPACTO (MOBILE-FIRST) ==================== -->
+  <header class="sticky top-0 z-40 bg-night-950/90 backdrop-blur-lg border-b border-gold-500/20 pt-safe">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2">
+      <!-- Marca Compacta -->
+      <button onclick="switchTab('fonte')" class="flex items-center gap-2.5 text-left group focus:outline-none min-h-[44px] min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-gold-400/20 to-sky-500/20 border border-gold-500/40 flex items-center justify-center shadow-inner shrink-0 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 0c-3.5 0-6 2.5-6 5.5M12 6c3.5 0 6 2.5 6 5.5M4 15c2.5 1.5 5.5 2 8 2s5.5-.5 8-2M3 19c3 1.5 6 2 9 2s6-.5 9-2" />
+            <circle cx="12" cy="11" r="1.5" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-serif text-base sm:text-xl font-bold tracking-wide text-pearl-50 group-hover:text-gold-300 transition-colors truncate">
+            A Fonte dos Desejos
+          </h1>
+          <p class="text-[11px] text-pearl-200/70 hidden sm:block">Doações mútuas &amp; esperança compartilhada</p>
+        </div>
+      </button>
+
+      <!-- Navegação Desktop (Oculta no Mobile, substituída pela Bottom Tab Bar) -->
+      <nav class="hidden md:flex items-center gap-1.5 bg-night-900/90 p-1 rounded-2xl border border-night-700/80">
+        <button id="nav-desk-fonte" onclick="switchTab('fonte')" class="px-3.5 py-2 rounded-xl text-sm font-semibold transition-all bg-gold-500/20 text-gold-300 border border-gold-500/30">
+          ✨ A Fonte
+        </button>
+        <button id="nav-desk-realizados" onclick="switchTab('realizados')" class="px-3.5 py-2 rounded-xl text-sm font-medium text-pearl-200/80 hover:text-pearl-50 transition-all flex items-center gap-1.5">
+          <span>🏆 Realizados</span>
+          <span id="badge-desk-fulfilled" class="px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-bold">3</span>
+        </button>
+        <button id="nav-desk-painel" onclick="switchTab('painel')" class="px-3.5 py-2 rounded-xl text-sm font-medium text-pearl-200/80 hover:text-pearl-50 transition-all flex items-center gap-1.5">
+          <span>🪙 Carteira</span>
+          <span id="badge-desk-my" class="px-1.5 py-0.5 text-[10px] rounded-full bg-night-700 text-gold-300 font-bold">2</span>
+        </button>
+        <button id="nav-desk-regras" onclick="switchTab('regras')" class="px-3.5 py-2 rounded-xl text-sm font-medium text-pearl-200/80 hover:text-pearl-50 transition-all">
+          📜 Regras
+        </button>
+      </nav>
+
+      <!-- Status de Créditos & Botão Lançar Desejo (Sempre visível e adaptado ao polegar) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden lg:flex flex-col items-end text-right">
+          <span class="text-[11px] uppercase tracking-wider text-pearl-200/60">Seus Créditos</span>
+          <span id="header-credits-label" class="text-xs font-bold text-gold-400">1 desejo disponível</span>
+        </div>
+        <button onclick="openCreateWishModal()" class="gold-gradient-btn min-h-[44px] px-3.5 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 sm:gap-2 shadow-lg">
+          <span>+ Lançar<span class="hidden sm:inline"> Desejo</span></span>
+          <span id="header-credits-pill" class="px-2 py-0.5 rounded-full bg-night-950/90 text-gold-300 text-xs font-extrabold">1</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== NAVEGAÇÃO MOBILE NATIVA (BOTTOM TAB BAR) ==================== -->
+  <nav aria-label="Navegação principal mobile" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-night-950/95 backdrop-blur-xl border-t border-gold-500/25 pb-safe shadow-[0_-8px_24px_rgba(0,0,0,0.65)]">
+    <div class="grid grid-cols-4 gap-1 px-2 pt-1.5">
+      <button id="nav-mob-fonte" onclick="switchTab('fonte')" class="min-h-[52px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-gold-300 bg-gold-500/15 border border-gold-500/30 transition-all">
+        <span class="text-lg leading-none">✨</span>
+        <span class="text-[11px] font-bold tracking-tight">A Fonte</span>
+      </button>
+
+      <button id="nav-mob-realizados" onclick="switchTab('realizados')" class="relative min-h-[52px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-pearl-200/75 hover:text-pearl-50 transition-all">
+        <span class="text-lg leading-none">🏆</span>
+        <span class="text-[11px] font-medium tracking-tight">Realizados</span>
+        <span id="badge-mob-fulfilled" class="absolute top-1.5 right-3.5 px-1.5 py-0.2 text-[9px] rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/40 font-extrabold">3</span>
+      </button>
+
+      <button id="nav-mob-painel" onclick="switchTab('painel')" class="relative min-h-[52px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-pearl-200/75 hover:text-pearl-50 transition-all">
+        <span class="text-lg leading-none">🪙</span>
+        <span class="text-[11px] font-medium tracking-tight">Carteira</span>
+        <span id="badge-mob-my" class="absolute top-1.5 right-4 px-1.5 py-0.2 text-[9px] rounded-full bg-night-700 text-gold-300 border border-gold-500/30 font-extrabold">2</span>
+      </button>
+
+      <button id="nav-mob-regras" onclick="switchTab('regras')" class="min-h-[52px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-pearl-200/75 hover:text-pearl-50 transition-all">
+        <span class="text-lg leading-none">📜</span>
+        <span class="text-[11px] font-medium tracking-tight">Regras</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== CONTEÚDO PRINCIPAL (COM PADDING INFERIOR PARA BOTTOM BAR) ==================== -->
+  <main class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-5 sm:pt-8 pb-28 md:pb-12">
+
+    <!-- ==================== SEÇÃO 1: FEED PRINCIPAL (A FONTE) ==================== -->
+    <section id="view-fonte" class="space-y-6 sm:space-y-8">
+      <!-- Hero Banner Místico Otimizado para Mobile -->
+      <div class="glass-card rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-48 sm:w-56 h-48 sm:h-56 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-12 -bottom-12 w-48 sm:w-56 h-48 sm:h-56 rounded-full bg-sky-500/10 blur-3xl pointer-events-none"></div>
+
+        
+            <h2 class="font-serif text-xl sm:text-3xl lg:text-4xl font-bold text-pearl-50 leading-tight">
+              Jogue uma moeda na Fonte, <span class="text-gold-400">desbloqueie seu pedido.</span>
+            </h2>
+            <p class="text-xs sm:text-base text-pearl-200/80 leading-relaxed">
+              Cada doação libera o direito de publicar <strong> 1 desejo</strong> e quanto maior sua doação, maior será o alcance inicial do seu pedido nas águas da Fonte.
+            </p>
+          </div>
+
+                  </div>
+      </div>
+
+      <!-- Legenda da Curadoria dos 4 Perfis (Faixa Horizontal Deslizável no Mobile) -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2 px-0.5">
+          <h3 class="font-serif text-base sm:text-xl font-semibold text-pearl-50">Águas Atuais da Fonte</h3>
+          <span class="text-[11px] sm:text-xs px-2.5 py-1 rounded-full bg-night-800 text-gold-300 border border-gold-500/20 font-medium">4 em destaque</span>
+        </div>
+
+            </div>
+
+      <!-- Grid dos 4 Desejos (Regra Estrita de 4 Cards) -->
+      <div id="fountain-feed-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <!-- Renderizado dinamicamente via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== SEÇÃO 2: HISTÓRICO DE DESEJOS REALIZADOS ==================== -->
+    <section id="view-realizados" class="hidden space-y-6 sm:space-y-8">
+      <!-- Banner Superior do Mural -->
+      <div class="glass-card rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-48 sm:w-56 h-48 sm:h-56 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-10 -bottom-10 w-48 sm:w-56 h-48 sm:h-56 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="max-w-2xl space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+              <span>🏆 Mural Oficial de Conquistas</span>
+            </div>
+            <h2 class="font-serif text-xl sm:text-3xl font-bold text-pearl-50 leading-tight">
+              Histórico de Desejos <span class="text-gold-400">Realizados na Fonte</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-pearl-200/80 leading-relaxed">
+              <strong>Desejos materiais</strong> são encerrados <strong>automaticamente pelo sistema</strong> ao atingir 100% da meta, enquanto <strong>desejos simbólicos</strong> são registrados <strong>manualmente pelos próprios autores</strong> com seus relatos reais.
+            </p>
+          </div>
+
+          <!-- Filtros do Histórico (Faixa Horizontal Deslizável no Mobile) -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar snap-x bg-night-950/80 p-1.5 rounded-2xl border border-night-700 shrink-0">
+            <button id="filter-hist-all" onclick="setFulfilledFilter('all')" class="snap-start shrink-0 min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold bg-gold-500/20 text-gold-300 border border-gold-500/30 transition">
+              Todos
+            </button>
+            <button id="filter-hist-material" onclick="setFulfilledFilter('material')" class="snap-start shrink-0 min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold text-pearl-200/75 hover:text-pearl-50 transition">
+              💰 Materiais
+            </button>
+            <button id="filter-hist-symbolic" onclick="setFulfilledFilter('symbolic')" class="snap-start shrink-0 min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold text-pearl-200/75 hover:text-pearl-50 transition">
+              🙌 Simbólicos
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Métricas Inspiradoras (2 colunas compactas no mobile, 4 no desktop) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="glass-card rounded-3xl p-4 sm:p-5">
+          <p class="text-[11px] sm:text-xs text-pearl-200/65 uppercase tracking-wider">Realizações</p>
+          <div class="mt-1.5 flex flex-wrap items-baseline justify-between gap-1">
+            <span id="hist-stat-total" class="text-2xl sm:text-3xl font-bold text-gold-400">3</span>
+            <span class="text-[11px] text-emerald-400 font-semibold">100%</span>
+          </div>
+          <p class="mt-1.5 text-[11px] text-pearl-200/60">Concluídos na Fonte</p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 sm:p-5">
+          <p class="text-[11px] sm:text-xs text-pearl-200/65 uppercase tracking-wider">Metas Batidas</p>
+          <div class="mt-1.5 flex flex-wrap items-baseline justify-between gap-1">
+            <span id="hist-stat-material" class="text-2xl sm:text-3xl font-bold text-sky-400">2</span>
+            <span class="text-[11px] text-sky-300">🤖 Sistema</span>
+          </div>
+          <p class="mt-1.5 text-[11px] text-pearl-200/60">Validação automática</p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 sm:p-5">
+          <p class="text-[11px] sm:text-xs text-pearl-200/65 uppercase tracking-wider">Simbólicos</p>
+          <div class="mt-1.5 flex flex-wrap items-baseline justify-between gap-1">
+            <span id="hist-stat-symbolic" class="text-2xl sm:text-3xl font-bold text-purple-400">1</span>
+            <span class="text-[11px] text-purple-300">🙌 Autor</span>
+          </div>
+          <p class="mt-1.5 text-[11px] text-pearl-200/60">Relatos reais</p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 sm:p-5">
+          <p class="text-[11px] sm:text-xs text-pearl-200/65 uppercase tracking-wider">Arrecadado</p>
+          <div class="mt-1.5 flex flex-wrap items-baseline justify-between gap-1">
+            <span id="hist-stat-raised" class="text-xl sm:text-3xl font-bold text-emerald-400">R$ 630,00</span>
+          </div>
+          <p class="mt-1.5 text-[11px] text-pearl-200/60">Em sonhos batidos</p>
+        </div>
+      </div>
+
+      <!-- Lista de Cards do Histórico de Realizados -->
+      <div id="fulfilled-wishes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <!-- Renderizado dinamicamente via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== SEÇÃO 3: MEUS DESEJOS & CARTEIRA ==================== -->
+    <section id="view-painel" class="hidden space-y-6 sm:space-y-8">
+      <!-- Resumo Financeiro e Créditos (2x2 no mobile, 4 colunas no desktop) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="glass-card rounded-3xl p-4 sm:p-5">
+          <p class="text-[11px] sm:text-xs text-pearl-200/65 uppercase tracking-wider">Créditos</p>
+          <div class="mt-1.5 flex items-baseline justify-between">
+            <span id="stat-credits" class="text-2xl sm:text-3xl font-bold text-gold-400">1</span>
+            <span class="text-[10px] sm:text-xs text-pearl-200/70">1 doação = 1</span>
+          </div>
+          <p id="stat-next-boost" class="mt-1.5 text-[11px] text-sky-300 leading-snug">Impulso: +1.200 imp.</p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 sm:p-5">
+          <p class="text-[11px] sm:text-xs text-pearl-200/65 uppercase tracking-wider">Saldo Desejos</p>
+          <div class="mt-1.5 flex flex-wrap items-baseline justify-between gap-1">
+            <span id="stat-accumulated" class="text-xl sm:text-3xl font-bold text-emerald-400">R$ 45,00</span>
+          </div>
+          <p class="mt-1.5 text-[11px] text-pearl-200/60">Mín. saque: R$ 10,00</p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 sm:p-5">
+          <p class="text-[11px] sm:text-xs text-pearl-200/65 uppercase tracking-wider">Total Sacado</p>
+          <div class="mt-1.5 flex flex-wrap items-baseline justify-between gap-1">
+            <span id="stat-withdrawn" class="text-xl sm:text-3xl font-bold text-pearl-50">R$ 0,00</span>
+          </div>
+          <p class="mt-1.5 text-[11px] text-amber-300/90">Taxa: 8% por saque</p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 sm:p-5">
+          <p class="text-[11px] sm:text-xs text-pearl-200/65 uppercase tracking-wider">Total Doado</p>
+          <div class="mt-1.5 flex flex-wrap items-baseline justify-between gap-1">
+            <span id="stat-donated" class="text-xl sm:text-3xl font-bold text-sky-400">R$ 10,00</span>
+          </div>
+          <p class="mt-1.5 text-[11px] text-pearl-200/60">Moedas jogadas</p>
+        </div>
+      </div>
+
+      
+      <!-- Lista de Desejos do Usuário -->
+      <div class="space-y-4">
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-pearl-50">Seus Desejos Publicados na Fonte</h3>
+        <div id="my-wishes-list" class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+          <!-- Renderizado dinamicamente -->
+        </div>
+      </div>
+
+      <!-- Histórico de Movimentações / Saques / Avisos -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <h3 class="font-serif text-base sm:text-lg font-bold text-pearl-50">Registro de Atividades, Saques &amp; Alertas</h3>
+        <div id="activity-log-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+          <!-- Logs dinâmicos -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEÇÃO 4: REGRAS & TRANSPARÊNCIA ==================== -->
+    <section id="view-regras" class="hidden space-y-6 sm:space-y-8">
+      <div class="glass-card rounded-3xl p-5 sm:p-10 space-y-6 sm:space-y-8">
+        <div class="border-b border-gold-500/20 pb-5 sm:pb-6">
+          <span class="text-[11px] sm:text-xs uppercase tracking-widest text-gold-400 font-semibold">Transparência &amp; Termos da Plataforma</span>
+          <h2 class="font-serif text-xl sm:text-3xl font-bold text-pearl-50 mt-1">Como Funciona A Fonte dos Desejos</h2>
+          <p class="text-xs sm:text-sm text-pearl-200/80 mt-2 max-w-3xl leading-relaxed">
+            Uma comunidade baseada na reciprocidade espontânea. Cada moeda jogada alimenta a esperança de alguém e abre espaço para que você compartilhe a sua.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          <div class="p-4 sm:p-5 rounded-2xl bg-night-900/80 border border-night-700 space-y-2">
+            <div class="flex items-center gap-2 text-gold-400 font-bold text-sm sm:text-base">
+              <span>1.</span>
+              <h4>Doação Mútua (Dar para Receber)</h4>
+            </div>
+            <p class="text-xs sm:text-sm text-pearl-200/80 leading-relaxed">
+              Para publicar um desejo, é necessário doar <strong>no mínimo R$ 1,00</strong> para qualquer desejo ativo na Fonte. Cada doação concede o direito a publicar <strong>exatamente 1 desejo</strong> (com textos e foto opcional).
+            </p>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-night-900/80 border border-night-700 space-y-2">
+            <div class="flex items-center gap-2 text-sky-400 font-bold text-sm sm:text-base">
+              <span>2.</span>
+              <h4>Algoritmo de Impressões e Alcance</h4>
+            </div>
+            <p class="text-xs sm:text-sm text-pearl-200/80 leading-relaxed">
+              Quanto maior o valor doado pelo autor ao desbloquear seu pedido, maior será o <strong>número de impressões iniciais</strong> do seu desejo. O alcance também cresce organicamente conforme o desejo recebe <strong>curtidas, comentários, compartilhamentos e novas doações</strong>.
+            </p>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-night-900/80 border border-night-700 space-y-2">
+            <div class="flex items-center gap-2 text-purple-400 font-bold text-sm sm:text-base">
+              <span>3.</span>
+              <h4>Desejos Simbólicos (Não Materiais)</h4>
+            </div>
+            <p class="text-xs sm:text-sm text-pearl-200/80 leading-relaxed">
+              Pedidos que não envolvem dinheiro (ex: aprovação em prova, saúde, conselhos...). A Fonte deve funcionar como um espaço para ser enviadas boas energias e palavras construtivas, e não ser entendida como uma promessa de realização por meios sobrenaturais. Quando o desejo se concretiza, o autor pode marcá-lo como <strong>"Realizado"</strong> e deixar o seu relato.
+            </p>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-night-900/80 border border-night-700 space-y-2">
+            <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm sm:text-base">
+              <span>4.</span>
+              <h4>Curadoria Equilibrada de 4 Desejos</h4>
+            </div>
+            <p class="text-xs sm:text-sm text-pearl-200/80 leading-relaxed">
+              Todos os feeds exibem simultaneamente <strong>4 desejos</strong>: um desejo material <strong>zerado</strong>, um <strong>perto da metade</strong>, um <strong>perto do final</strong> e um <strong>desejo simbólico</strong>, garantindo visibilidade justa para todos os estágios.
+            </p>
+          </div>
+        </div>
+
+        <!-- Regras de Saque, Inatividade e Monetização -->
+        <div class="space-y-4 pt-2">
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-gold-300">Regras de Saque, Inatividade e Natureza dos Valores</h3>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+            <div class="p-4 sm:p-5 rounded-2xl bg-night-900/90 border border-gold-500/25 space-y-2">
+              <h5 class="font-bold text-pearl-50 text-sm">💰 Limite Mínimo &amp; Taxa de Saque</h5>
+              <ul class="text-xs sm:text-sm text-pearl-200/80 space-y-1.5 list-disc pl-4">
+                <li>O usuário precisa acumular <strong>pelo menos R$ 10,00</strong> em um desejo para solicitar saque.</li>
+                <li>Valores inferiores a R$ 10,00 permanecem vinculados ao desejo na plataforma.</li>
+                <li><strong>Monetização:</strong> A plataforma cobra uma tarifa administrativa de <strong>8% por saque</strong> realizado.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 sm:p-5 rounded-2xl bg-night-900/90 border border-gold-500/25 space-y-2">
+              <h5 class="font-bold text-pearl-50 text-sm">⏳ Prazo de Atividade (6 Meses)</h5>
+              <ul class="text-xs sm:text-sm text-pearl-200/80 space-y-1.5 list-disc pl-4">
+                <li>Prazo máximo de <strong>6 meses sem atividade</strong>.</li>
+                <li>São consideradas atividades: <strong>receber uma nova doação</strong> ou <strong>realizar um saque</strong> (qualquer uma reinicia a contagem de 6 meses).</li>
+                <li>Após 6 meses inativos, o desejo é removido, o usuário perde o direito condicionado ao saldo e os valores podem ser destinados à plataforma.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 sm:p-5 rounded-2xl bg-night-900/90 border border-gold-500/25 space-y-2">
+              <h5 class="font-bold text-pearl-50 text-sm">⚖️ Natureza Jurídica dos Valores</h5>
+              <p class="text-xs sm:text-sm text-pearl-200/80 leading-relaxed">
+                O dinheiro arrecadado permanece sob administração da plataforma até o efetivo saque, enquanto o usuário detém um <strong>direito condicionado ao recebimento</strong>, sujeito ao limite mínimo de R$ 10,00 e ao cumprimento do prazo de atividade de 6 meses.
+              </p>
+            </div>
+          </div>
+
+          <!-- Notificações Preventivas: Cards Empilhados no Mobile (block md:hidden) -->
+          <div class="block md:hidden space-y-2.5 mt-4">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-gold-300 px-1">Cronograma de Inatividade</h4>
+            <div class="p-4 rounded-2xl bg-night-900/90 border border-night-700 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-pearl-50">4 meses sem atividade</span>
+                <span class="text-[11px] font-semibold text-emerald-400">Saldo Preservado</span>
+              </div>
+              <p class="text-xs text-pearl-200/80">Primeiro aviso preventivo de inatividade enviado ao proprietário.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-night-900/90 border border-night-700 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-pearl-50">5 meses sem atividade</span>
+                <span class="text-[11px] font-semibold text-amber-300">Alerta Moderado</span>
+              </div>
+              <p class="text-xs text-pearl-200/80">Aviso informando que falta apenas 1 mês para expiração.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-night-900/90 border border-night-700 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-pearl-50">5 meses e 15 dias</span>
+                <span class="text-[11px] font-semibold text-orange-400">Risco Iminente</span>
+              </div>
+              <p class="text-xs text-pearl-200/80">Último aviso urgente antes da remoção definitiva da Fonte.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-rose-950/30 border border-rose-500/40 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-rose-400">6 meses sem atividade</span>
+                <span class="text-[11px] font-bold text-rose-400">Expirado</span>
+              </div>
+              <p class="text-xs text-pearl-200/85">Remoção automática do desejo; perda do direito condicionado e destinação à plataforma.</p>
+            </div>
+          </div>
+
+          <!-- Notificações Preventivas: Tabela no Desktop (hidden md:block) -->
+          <div class="hidden md:block overflow-hidden rounded-2xl border border-night-700 mt-4">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-night-800 text-gold-300 border-b border-night-700">
+                  <th class="py-3 px-4 font-semibold">Prazo sem Atividade</th>
+                  <th class="py-3 px-4 font-semibold">Notificação Preventiva / Ação</th>
+                  <th class="py-3 px-4 font-semibold">Status do Saldo Condicionado</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-night-800 bg-night-900/70 text-pearl-200/85">
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-pearl-50">4 meses</td>
+                  <td class="py-3 px-4">Primeiro aviso de inatividade enviado ao proprietário</td>
+                  <td class="py-3 px-4 text-emerald-400">Preservado (aguardando atividade)</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-pearl-50">5 meses</td>
+                  <td class="py-3 px-4">Aviso de que falta apenas 1 mês para expiração</td>
+                  <td class="py-3 px-4 text-amber-300">Preservado (alerta moderado)</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-pearl-50">5 meses e 15 dias</td>
+                  <td class="py-3 px-4">Último aviso urgente antes da remoção definitiva</td>
+                  <td class="py-3 px-4 text-orange-400">Preservado (risco iminente)</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-rose-400">6 meses</td>
+                  <td class="py-3 px-4">Remoção automática do desejo da Fonte</td>
+                  <td class="py-3 px-4 text-rose-400">Perda do direito condicionado; destinado à plataforma</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL 1 (BOTTOM SHEET NO MOBILE): DOAR / JOGAR MOEDA ==================== -->
+  <div id="modal-donate" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-night-950/80 backdrop-blur-sm">
+    <div class="glass-card rounded-t-3xl sm:rounded-3xl max-w-md w-full p-5 sm:p-7 pb-safe space-y-4 sm:space-y-5 relative border-t sm:border border-gold-500/40 max-h-[90vh] overflow-y-auto animate-sheet-up">
+      <!-- Alça visual de arraste mobile (Bottom Sheet Handle) -->
+      <div class="w-12 h-1.5 rounded-full bg-night-700 mx-auto sm:hidden mb-1"></div>
+
+      <button onclick="closeModal('modal-donate')" aria-label="Fechar modal" class="absolute top-4 sm:top-5 right-4 sm:right-5 min-w-[44px] min-h-[44px] rounded-full bg-night-800 hover:bg-night-700 text-pearl-200 flex items-center justify-center text-base">✕</button>
+
+      <div class="space-y-1 pr-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Jogar Moeda na Fonte</span>
+        <h3 id="donate-wish-title" class="font-serif text-lg sm:text-xl font-bold text-pearl-50 leading-snug">Título do Desejo</h3>
+        <p id="donate-wish-author" class="text-xs text-pearl-200/70">por Autor</p>
+      </div>
+
+      <div id="donate-symbolic-note" class="hidden p-3 rounded-2xl bg-purple-500/15 border border-purple-400/30 text-xs text-purple-200 leading-relaxed">
+        ✨ Este é um <strong>desejo simbólico</strong>. Sua moeda apoia a manutenção da Fonte e libera imediatamente <strong>1 crédito de desejo</strong> para você!
+      </div>
+
+      <!-- Valores Rápidos (Áreas de toque >= 44px) -->
+      <div class="space-y-2">
+        <label class="text-xs font-semibold text-pearl-200/80 block">Escolha o valor da sua doação (mínimo R$ 1,00):</label>
+        <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
+          <button type="button" onclick="setDonateAmount(1)" class="donate-preset-btn min-h-[44px] rounded-xl bg-night-800 hover:bg-gold-500/20 active:bg-gold-500/30 border border-night-700 text-xs font-bold text-pearl-50 transition">R$ 1</button>
+          <button type="button" onclick="setDonateAmount(5)" class="donate-preset-btn min-h-[44px] rounded-xl bg-night-800 hover:bg-gold-500/20 active:bg-gold-500/30 border border-night-700 text-xs font-bold text-pearl-50 transition">R$ 5</button>
+          <button type="button" onclick="setDonateAmount(10)" class="donate-preset-btn min-h-[44px] rounded-xl bg-night-800 hover:bg-gold-500/20 active:bg-gold-500/30 border border-night-700 text-xs font-bold text-pearl-50 transition">R$ 10</button>
+          <button type="button" onclick="setDonateAmount(25)" class="donate-preset-btn min-h-[44px] rounded-xl bg-night-800 hover:bg-gold-500/20 active:bg-gold-500/30 border border-night-700 text-xs font-bold text-pearl-50 transition">R$ 25</button>
+          <button type="button" onclick="setDonateAmount(50)" class="donate-preset-btn min-h-[44px] rounded-xl bg-night-800 hover:bg-gold-500/20 active:bg-gold-500/30 border border-night-700 text-xs font-bold text-pearl-50 transition">R$ 50</button>
+        </div>
+      </div>
+
+      <!-- Campo Livre (text-base = 16px para evitar zoom automático no iOS Safari + inputmode="decimal") -->
+      <div>
+        <label for="donate-amount-input" class="text-xs text-pearl-200/70 block mb-1">Ou digite outro valor (R$):</label>
+        <div class="relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-gold-400 font-bold text-base">R$</span>
+          <input id="donate-amount-input" type="number" inputmode="decimal" min="1" step="0.50" value="5" oninput="updateDonationPreview()" class="w-full min-h-[48px] pl-11 pr-4 py-2.5 rounded-2xl bg-night-950/90 border border-gold-500/30 text-pearl-50 font-bold text-base sm:text-lg focus:outline-none focus:border-gold-400" />
+        </div>
+      </div>
+
+      <!-- Preview do Impulso de Impressões -->
+      <div class="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-gold-500/15 to-sky-500/15 border border-gold-500/30 space-y-1.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-pearl-200/80">Recompensa imediata:</span>
+          <span class="font-bold text-gold-300">+1 Crédito de Desejo</span>
+        </div>
+        <div class="flex items-center justify-between text-xs gap-2">
+          <span class="text-pearl-200/80">Impulso no próximo desejo:</span>
+          <span id="donate-impressions-preview" class="font-extrabold text-sky-300 shrink-0">+600 impressões</span>
+        </div>
+        <p class="text-[11px] text-pearl-200/65 pt-1 leading-snug">
+          Quanto maior sua doação, maior a visibilidade inicial do seu próximo desejo na Fonte.
+        </p>
+      </div>
+
+      <button onclick="confirmDonation()" class="w-full min-h-[48px] gold-gradient-btn py-3.5 rounded-2xl font-bold text-sm shadow-lg">
+        🪙 Confirmar Doação &amp; Liberar Desejo
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2 (BOTTOM SHEET NO MOBILE): PUBLICAR NOVO DESEJO ==================== -->
+  <div id="modal-create-wish" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-night-950/80 backdrop-blur-sm">
+    <div class="glass-card rounded-t-3xl sm:rounded-3xl max-w-xl w-full p-5 sm:p-7 pb-safe space-y-4 sm:space-y-5 relative border-t sm:border border-gold-500/40 max-h-[90vh] overflow-y-auto animate-sheet-up">
+      <!-- Handle Bar -->
+      <div class="w-12 h-1.5 rounded-full bg-night-700 mx-auto sm:hidden mb-1"></div>
+
+      <button onclick="closeModal('modal-create-wish')" aria-label="Fechar modal" class="absolute top-4 sm:top-5 right-4 sm:right-5 min-w-[44px] min-h-[44px] rounded-full bg-night-800 hover:bg-night-700 text-pearl-200 flex items-center justify-center text-base">✕</button>
+
+      <div class="pr-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Lançar Pedido nas Águas</span>
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-pearl-50">Publicar Novo Desejo</h3>
+      </div>
+
+      <!-- Alerta caso não tenha créditos -->
+      <div id="no-credits-banner" class="hidden p-4 rounded-2xl bg-rose-500/15 border border-rose-400/40 space-y-3">
+        <p class="text-sm text-rose-200 font-medium">
+          🪙 Você possui <strong>0 créditos de desejo</strong> no momento.
+        </p>
+        <p class="text-xs text-pearl-200/80 leading-relaxed">
+          Pela regra de doação mútua da Fonte, doe pelo menos <strong>R$ 1,00</strong> para qualquer desejo ativo para desbloquear o direito de publicar 1 desejo.
+        </p>
+        <button onclick="closeModal('modal-create-wish'); switchTab('fonte');" class="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-gold-500 text-night-950 text-xs font-bold">
+          Ir para A Fonte e Doar Agora
+        </button>
+      </div>
+
+      <!-- Formulário de Criação (inputs com text-base para evitar zoom no iOS) -->
+      <form id="create-wish-form" onsubmit="submitNewWish(event)" class="space-y-4">
+        <!-- Seletor de Categoria -->
+        <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+          <label class="cursor-pointer">
+            <input type="radio" name="wishType" value="material" checked onchange="toggleWishTypeFields()" class="peer sr-only" />
+            <div class="p-3 sm:p-3.5 rounded-2xl bg-night-900/90 border border-night-700 peer-checked:border-gold-400 peer-checked:bg-gold-500/15 transition text-center min-h-[76px] flex flex-col justify-center">
+              <div class="text-lg">💰</div>
+              <div class="text-xs font-bold text-pearl-50 mt-1">Desejo Material</div>
+              <div class="text-[10px] text-pearl-200/65">Com meta em R$</div>
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="wishType" value="symbolic" onchange="toggleWishTypeFields()" class="peer sr-only" />
+            <div class="p-3 sm:p-3.5 rounded-2xl bg-night-900/90 border border-night-700 peer-checked:border-purple-400 peer-checked:bg-purple-500/15 transition text-center min-h-[76px] flex flex-col justify-center">
+              <div class="text-lg">✨</div>
+              <div class="text-xs font-bold text-pearl-50 mt-1">Desejo Simbólico</div>
+              <div class="text-[10px] text-pearl-200/65">Não material</div>
+            </div>
+          </label>
+        </div>
+
+        <!-- Aviso Desejo Simbólico -->
+        <div id="symbolic-disclaimer-box" class="hidden p-3 rounded-2xl bg-purple-500/15 border border-purple-400/30 text-xs text-purple-200 leading-relaxed">
+          Pedidos simbólicos não têm meta em dinheiro. Quando se concretizar, você poderá marcá-lo como <strong>Realizado</strong> e contar sua história!
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs text-pearl-200/80 block mb-1">Seu Nome / Apelido</label>
+            <input id="wish-author-input" type="text" required value="Você (Viajante da Fonte)" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-night-950 border border-night-700 text-base sm:text-sm text-pearl-50 focus:outline-none focus:border-gold-400" />
+          </div>
+          <div id="wish-goal-container">
+            <label class="text-xs text-pearl-200/80 block mb-1">Meta Financeira (R$)</label>
+            <input id="wish-goal-input" type="number" inputmode="decimal" min="10" step="5" value="150" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-night-950 border border-night-700 text-base sm:text-sm text-pearl-50 focus:outline-none focus:border-gold-400" />
+          </div>
+        </div>
+
+        <div>
+          <label class="text-xs text-pearl-200/80 block mb-1">Título do Desejo</label>
+          <input id="wish-title-input" type="text" required maxlength="80" placeholder="Ex: Curso técnico de enfermagem ou Saúde para minha mãe" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-night-950 border border-night-700 text-base sm:text-sm text-pearl-50 focus:outline-none focus:border-gold-400" />
+        </div>
+
+        <div>
+          <label class="text-xs text-pearl-200/80 block mb-1">História / Descrição do Pedido</label>
+          <textarea id="wish-desc-input" rows="3" required maxlength="360" placeholder="Conte por que esse desejo é importante para você..." class="w-full px-3.5 py-2.5 rounded-xl bg-night-950 border border-night-700 text-base sm:text-sm text-pearl-50 focus:outline-none focus:border-gold-400"></textarea>
+        </div>
+
+        <!-- Foto Opcional com Galeria Rápida -->
+        <div class="space-y-2">
+          <label class="text-xs text-pearl-200/80 block">Foto Opcional (sugestão temática ou URL):</label>
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button type="button" onclick="selectPresetImage('')" class="shrink-0 min-h-[38px] px-3 py-1.5 rounded-xl bg-night-800 hover:bg-night-700 text-xs text-pearl-200 border border-night-700">Sem foto</button>
+            <button type="button" onclick="selectPresetImage('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80')" class="shrink-0 min-h-[38px] px-3 py-1.5 rounded-xl bg-night-800 hover:bg-night-700 text-xs text-gold-300 border border-night-700">✨ Luz &amp; Esperança</button>
+            <button type="button" onclick="selectPresetImage('https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80')" class="shrink-0 min-h-[38px] px-3 py-1.5 rounded-xl bg-night-800 hover:bg-night-700 text-xs text-sky-300 border border-night-700">📚 Estudos</button>
+            <button type="button" onclick="selectPresetImage('https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80')" class="shrink-0 min-h-[38px] px-3 py-1.5 rounded-xl bg-night-800 hover:bg-night-700 text-xs text-emerald-300 border border-night-700">🌱 Recomeço</button>
+          </div>
+          <input id="wish-image-input" type="url" placeholder="https://... (opcional)" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-night-950 border border-night-700 text-base sm:text-xs text-pearl-50 focus:outline-none focus:border-gold-400" />
+        </div>
+
+        <!-- Impressões Garantidas pelo Crédito Atual -->
+        <div class="p-3.5 rounded-2xl bg-night-900 border border-gold-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
+          <span class="text-pearl-200/80">Alcance inicial garantido pelo crédito:</span>
+          <span id="create-wish-boost-display" class="font-bold text-gold-400 text-sm">+1.200 impressões</span>
+        </div>
+
+        <button type="submit" id="submit-wish-btn" class="w-full min-h-[48px] gold-gradient-btn py-3.5 rounded-2xl font-bold text-sm shadow-lg">
+          ✨ Lançar Desejo na Fonte (Usar 1 Crédito)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3 (BOTTOM SHEET NO MOBILE): COMENTÁRIOS DO DESEJO ==================== -->
+  <div id="modal-comments" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-night-950/80 backdrop-blur-sm">
+    <div class="glass-card rounded-t-3xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-6 pb-safe space-y-4 relative border-t sm:border border-gold-500/40 max-h-[90vh] flex flex-col animate-sheet-up">
+      <!-- Handle Bar -->
+      <div class="w-12 h-1.5 rounded-full bg-night-700 mx-auto sm:hidden shrink-0"></div>
+
+      <button onclick="closeModal('modal-comments')" aria-label="Fechar comentários" class="absolute top-4 sm:top-5 right-4 sm:right-5 min-w-[44px] min-h-[44px] rounded-full bg-night-800 hover:bg-night-700 text-pearl-200 flex items-center justify-center text-base">✕</button>
+
+      <div class="pr-10 shrink-0">
+        <span class="text-xs text-sky-400 font-semibold">Palavras de Apoio (+Impressões)</span>
+        <h3 id="comments-wish-title" class="font-serif text-base sm:text-lg font-bold text-pearl-50 leading-snug">Desejo</h3>
+      </div>
+
+      <div id="comments-list" class="space-y-2.5 flex-1 overflow-y-auto pr-1 min-h-[140px]">
+        <!-- Comentários dinâmicos -->
+      </div>
+
+      <form onsubmit="submitComment(event)" class="flex gap-2 pt-2.5 border-t border-night-700 shrink-0">
+        <input id="new-comment-input" type="text" required maxlength="180" placeholder="Deixe uma mensagem de incentivo..." class="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-xl bg-night-950 border border-night-700 text-base sm:text-sm text-pearl-50 focus:outline-none focus:border-gold-400" />
+        <button type="submit" class="min-h-[44px] gold-gradient-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shrink-0">Enviar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4 (BOTTOM SHEET NO MOBILE): MARCAR DESEJO SIMBÓLICO COMO REALIZADO ==================== -->
+  <div id="modal-fulfill" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-night-950/80 backdrop-blur-sm">
+    <div class="glass-card rounded-t-3xl sm:rounded-3xl max-w-md w-full p-5 sm:p-6 pb-safe space-y-4 relative border-t sm:border border-gold-500/50 max-h-[90vh] overflow-y-auto animate-sheet-up">
+      <!-- Handle Bar -->
+      <div class="w-12 h-1.5 rounded-full bg-night-700 mx-auto sm:hidden mb-1"></div>
+
+      <button onclick="closeModal('modal-fulfill')" aria-label="Fechar modal" class="absolute top-4 sm:top-5 right-4 sm:right-5 min-w-[44px] min-h-[44px] rounded-full bg-night-800 hover:bg-night-700 text-pearl-200 flex items-center justify-center text-base">✕</button>
+
+      <div class="space-y-1 pr-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Celebração na Fonte</span>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-pearl-50">Seu desejo simbólico se realizou! ✨</h3>
+        <p id="fulfill-wish-title" class="text-xs text-pearl-200/75"></p>
+      </div>
+
+      <form onsubmit="confirmFulfillSymbolic(event)" class="space-y-4">
+        <div>
+          <label class="text-xs text-pearl-200/80 block mb-1.5">Conte como aconteceu para inspirar outras pessoas na Fonte:</label>
+          <textarea id="fulfill-story-input" rows="4" required maxlength="350" placeholder="Ex: Hoje recebi a ligação confirmando que fui aprovado! Obrigado a todos que enviaram boas energias..." class="w-full px-3.5 py-2.5 rounded-xl bg-night-950 border border-gold-500/40 text-base sm:text-sm text-pearl-50 focus:outline-none focus:border-gold-400"></textarea>
+        </div>
+        <button type="submit" class="w-full min-h-[48px] gold-gradient-btn py-3 rounded-2xl font-bold text-sm">
+          ✨ Confirmar Realização &amp; Publicar Relato
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT DA APLICAÇÃO ==================== -->
+  <script>
+    // Constantes de Regras de Negócio
+    const WITHDRAWAL_FEE_RATE = 0.08; // 8% taxa de saque
+    const MIN_WITHDRAWAL_AMOUNT = 10.00; // R$ 10,00 mínimo para saque
+
+    // Estado Global da Aplicação
+    const state = {
+      activeTab: 'fonte',
+      fulfilledFilter: 'all',
+      userCredits: [
+        { id: 'cred-init', donatedAmount: 10.00, initialImpressions: 1200 }
+      ],
+      totalDonatedByUser: 10.00,
+      totalWithdrawnNet: 0.00,
+      feedRotationIndex: 0,
+      selectedWishIdForDonation: null,
+      selectedWishIdForComments: null,
+      selectedWishIdForFulfill: null,
+      activityLogs: [
+        {
+          id: 'log-1',
+          time: 'Hoje, 08:15',
+          type: 'donation',
+          text: 'Você jogou R$ 10,00 na Fonte e ganhou 1 Crédito de Desejo (+1.200 impressões iniciais).'
+        },
+        {
+          id: 'log-2',
+          time: 'Ontem, 19:40',
+          type: 'info',
+          text: 'Seu desejo "Kit de ferramentas para voltar a trabalhar com elétrica" recebeu uma doação de R$ 15,00 (contador de 6 meses reiniciado).'
+        }
+      ],
+      wishes: [
+        // --- PERFIL 1: ZERADOS (0%) ---
+        {
+          id: 'w-zero-1',
+          type: 'material',
+          isUserOwned: false,
+          author: 'Mariana Costa',
+          title: 'Comprar óculos de grau novos para estudar à noite',
+          description: 'Meu grau aumentou muito nos últimos meses e estou tendo fortes dores de cabeça nas aulas do EJA. Qualquer moeda ajuda a chegar perto da armação e lentes.',
+          image: 'https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=800&q=80',
+          goal: 320.00,
+          raised: 0.00,
+          authorSeedDonation: 5.00,
+          likes: 14,
+          likedByMe: false,
+          shares: 3,
+          donationsCount: 0,
+          inactiveMonths: 0.2,
+          fulfilled: false,
+          fulfillmentNote: '',
+          comments: [
+            { author: 'Lucas M.', text: 'Vai dar certo, Mariana! Força nos estudos.' }
+          ]
+        },
+        {
+          id: 'w-zero-2',
+          type: 'material',
+          isUserOwned: false,
+          author: 'Seu Antônio',
+          title: 'Conserto da bicicleta que uso para fazer entregas',
+          description: 'O eixo traseiro quebrou essa semana e fiquei sem meu meio de sustento. Quem puder jogar R$ 1,00 já faz diferença.',
+          image: 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=80',
+          goal: 180.00,
+          raised: 0.00,
+          authorSeedDonation: 2.00,
+          likes: 9,
+          likedByMe: false,
+          shares: 1,
+          donationsCount: 0,
+          inactiveMonths: 0.1,
+          fulfilled: false,
+          fulfillmentNote: '',
+          comments: []
+        },
+
+        // --- PERFIL 2: PERTO DA METADE (~40% a 60%) ---
+        {
+          id: 'w-half-1',
+          type: 'material',
+          isUserOwned: false,
+          author: 'Camila & Theo',
+          title: 'Cadeira de alimentação e enxoval básico para o pequeno Theo',
+          description: 'Estamos quase na metade do caminho! Sou mãe solo e cada apoio aqui na Fonte tem aquecido nosso coração.',
+          image: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=800&q=80',
+          goal: 400.00,
+          raised: 195.00,
+          authorSeedDonation: 15.00,
+          likes: 42,
+          likedByMe: false,
+          shares: 11,
+          donationsCount: 16,
+          inactiveMonths: 0.5,
+          fulfilled: false,
+          fulfillmentNote: '',
+          comments: [
+            { author: 'Beatriz S.', text: 'Deus abençoe você e o Theo!' },
+            { author: 'Rafael P.', text: 'Joguei minha moeda, falta pouco para a metade!' }
+          ]
+        },
+        {
+          id: 'w-half-2',
+          type: 'material',
+          isUserOwned: false,
+          author: 'Diego Almeida',
+          title: 'Taxa de inscrição do vestibular e apostilas usadas',
+          description: 'Quero ser o primeiro da minha família a entrar na universidade pública. Já consegui quase metade do valor!',
+          image: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80',
+          goal: 240.00,
+          raised: 125.00,
+          authorSeedDonation: 10.00,
+          likes: 31,
+          likedByMe: false,
+          shares: 7,
+          donationsCount: 12,
+          inactiveMonths: 0.3,
+          fulfilled: false,
+          fulfillmentNote: '',
+          comments: []
+        },
+
+        // --- PERFIL 3: PERTO DO FINAL (~80% a 98%) ---
+        {
+          id: 'w-end-1',
+          type: 'material',
+          isUserOwned: false,
+          author: 'Dona Helena',
+          title: 'Fogão de 4 bocas simples para nossa cozinha',
+          description: 'Faltam apenas R$ 35,00 para completarmos o valor do fogão! Agradeço imensamente a cada pessoa que jogou uma moeda.',
+          image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80',
+          goal: 550.00,
+          raised: 515.00,
+          authorSeedDonation: 25.00,
+          likes: 88,
+          likedByMe: false,
+          shares: 24,
+          donationsCount: 41,
+          inactiveMonths: 0.1,
+          fulfilled: false,
+          fulfillmentNote: '',
+          comments: [
+            { author: 'Fernanda L.', text: 'Quase lá Dona Helena!!' },
+            { author: 'Carlos E.', text: 'Contribuí com R$ 10, falta bem pouquinho!' }
+          ]
+        },
+        {
+          id: 'w-end-2',
+          type: 'material',
+          isUserOwned: false,
+          author: 'Juliana Rocha',
+          title: 'Castração e vacinas da cadelinha resgatada Mel',
+          description: 'Resgatei a Mel da estrada e ela já está saudável. Falta só o último empurrãozinho para pagar a clínica veterinária.',
+          image: 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80',
+          goal: 300.00,
+          raised: 268.00,
+          authorSeedDonation: 20.00,
+          likes: 64,
+          likedByMe: false,
+          shares: 19,
+          donationsCount: 28,
+          inactiveMonths: 0.4,
+          fulfilled: false,
+          fulfillmentNote: '',
+          comments: []
+        },
+
+        // --- PERFIL 4: SIMBÓLICOS (NÃO MATERIAIS) ---
+        {
+          id: 'w-sym-1',
+          type: 'symbolic',
+          isUserOwned: false,
+          author: 'Pedro Henrique',
+          title: 'Que a cirurgia do meu pai amanhã ocorra em paz',
+          description: 'Não peço dinheiro, apenas boas energias, orações e pensamentos positivos para que a equipe médica tenha sabedoria e meu pai volte logo para casa.',
+          image: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80',
+          goal: 0,
+          raised: 0,
+          authorSeedDonation: 10.00,
+          likes: 112,
+          likedByMe: false,
+          shares: 18,
+          donationsCount: 9,
+          inactiveMonths: 0.2,
+          fulfilled: false,
+          fulfillmentNote: '',
+          comments: [
+            { author: 'Sônia R.', text: 'Estamos em oração pelo seu pai, Pedro!' }
+          ]
+        },
+        {
+          id: 'w-sym-2',
+          type: 'symbolic',
+          isUserOwned: false,
+          author: 'Larissa Mendes',
+          title: 'Coragem para recomeçar em uma nova cidade',
+          description: 'Estou mudando de estado em busca de uma vida mais tranquila. Desejo encontrar bons amigos e paz no coração.',
+          image: 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80',
+          goal: 0,
+          raised: 0,
+          authorSeedDonation: 5.00,
+          likes: 47,
+          likedByMe: false,
+          shares: 6,
+          donationsCount: 4,
+          inactiveMonths: 0.6,
+          fulfilled: true,
+          fulfilledBy: 'author',
+          fulfilledAt: '22/11/2026 às 16:40',
+          fulfillmentNote: 'Consegui me mudar, já fiz duas amigas no trabalho novo e me sinto em casa pela primeira vez em anos!',
+          comments: [
+            { author: 'Thiago R.', text: 'Que relato lindo, Larissa! Toda felicidade nessa nova fase.' }
+          ]
+        },
+
+        // --- HISTÓRICO INICIAL: DESEJOS MATERIAIS REALIZADOS AUTOMATICAMENTE PELO SISTEMA ---
+        {
+          id: 'w-hist-mat-1',
+          type: 'material',
+          isUserOwned: false,
+          author: 'Renato Silveira',
+          title: 'Cadeira de rodas motorizada revisada e baterias novas',
+          description: 'Precisava trocar o par de baterias estacionárias da minha cadeira para voltar a ir sozinho até a faculdade.',
+          image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80',
+          goal: 450.00,
+          raised: 450.00,
+          authorSeedDonation: 20.00,
+          likes: 134,
+          likedByMe: false,
+          shares: 39,
+          donationsCount: 52,
+          inactiveMonths: 0,
+          fulfilled: true,
+          fulfilledBy: 'system',
+          fulfilledAt: '24/11/2026 às 14:12',
+          fulfillmentNote: '',
+          comments: [
+            { author: 'Patrícia G.', text: 'Meta batida! Ver a Fonte funcionando assim emociona demais.' },
+            { author: 'Renato Silveira', text: 'Muito obrigado a todos os 52 doadores! Já encomendei as baterias.' }
+          ]
+        },
+        {
+          id: 'w-hist-mat-2',
+          type: 'material',
+          isUserOwned: false,
+          author: 'Padaria Comunitária Esperança',
+          title: 'Sacos de farinha e fermento para mutirão do pão solidário',
+          description: 'Arrecadação para produzir 400 pães caseiros distribuídos gratuitamente no bairro.',
+          image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
+          goal: 180.00,
+          raised: 185.00,
+          authorSeedDonation: 15.00,
+          likes: 96,
+          likedByMe: false,
+          shares: 27,
+          donationsCount: 23,
+          inactiveMonths: 0,
+          fulfilled: true,
+          fulfilledBy: 'system',
+          fulfilledAt: '20/11/2026 às 09:50',
+          fulfillmentNote: '',
+          comments: [
+            { author: 'Amanda K.', text: 'Que iniciativa maravilhosa!' }
+          ]
+        },
+
+        // --- DESEJOS PRÉ-POPULADOS DO USUÁRIO ATUAL ---
+        {
+          id: 'w-user-1',
+          type: 'material',
+          isUserOwned: true,
+          author: 'Você (Viajante da Fonte)',
+          title: 'Kit de ferramentas para voltar a trabalhar com elétrica',
+          description: 'Preciso repor meu alicate amperímetro e chaves isoladas para aceitar serviços residenciais novamente.',
+          image: 'https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&w=800&q=80',
+          goal: 120.00,
+          raised: 45.00,
+          authorSeedDonation: 15.00,
+          likes: 23,
+          likedByMe: false,
+          shares: 5,
+          donationsCount: 4,
+          inactiveMonths: 0.5,
+          fulfilled: false,
+          fulfillmentNote: '',
+          comments: [
+            { author: 'Marcos V.', text: 'Bom trabalho, amigo! Sucesso.' }
+          ]
+        },
+        {
+          id: 'w-user-2',
+          type: 'symbolic',
+          isUserOwned: true,
+          author: 'Você (Viajante da Fonte)',
+          title: 'Reconciliação com meu irmão após 3 anos afastados',
+          description: 'Meu maior desejo simbólico este ano é conseguirmos sentar para tomar um café e deixar as mágoas no passado.',
+          image: '',
+          goal: 0,
+          raised: 0,
+          authorSeedDonation: 10.00,
+          likes: 34,
+          likedByMe: false,
+          shares: 4,
+          donationsCount: 3,
+          inactiveMonths: 1.0,
+          fulfilled: false,
+          fulfillmentNote: '',
+          comments: [
+            { author: 'Ana Clara', text: 'O tempo cura tudo. Vai acontecer!' }
+          ]
+        }
+      ]
+    };
+
+    // ==================== FUNÇÕES DE CÁLCULO & UTILIDADES ====================
+
+    function formatBRL(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function calculateImpressions(wish) {
+      const seedScore = Math.round((wish.authorSeedDonation || 1) * 120);
+      const likesScore = wish.likes * 18;
+      const commentsScore = wish.comments.length * 35;
+      const sharesScore = wish.shares * 55;
+      const donationsScore = wish.donationsCount * 75;
+      return seedScore + likesScore + commentsScore + sharesScore + donationsScore;
+    }
+
+    function calculateInitialImpressionsFromDonation(amount) {
+      const safeAmount = Math.max(1, Number(amount) || 1);
+      return Math.round(safeAmount * 120);
+    }
+
+    function showToast(message, type = 'gold') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        gold: 'bg-night-900/95 border-gold-400 text-pearl-50',
+        success: 'bg-night-900/95 border-emerald-400 text-emerald-100',
+        warning: 'bg-night-900/95 border-amber-400 text-amber-100',
+        danger: 'bg-night-900/95 border-rose-500 text-rose-100',
+      };
+      toast.className = `pointer-events-auto w-full p-3.5 sm:p-4 rounded-2xl border shadow-2xl backdrop-blur-md text-xs sm:text-sm font-medium flex items-start gap-2.5 transition-all duration-300 transform -translate-y-2 md:translate-y-2 opacity-0 ${styles[type] || styles.gold}`;
+      toast.innerHTML = `
+        <span class="text-base leading-none mt-0.5 shrink-0">${type === 'success' ? '✨' : type === 'danger' ? '⚠️' : type === 'warning' ? '⏳' : '🪙'}</span>
+        <div class="flex-1 leading-snug">${message}</div>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('-translate-y-2', 'md:translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2', 'md:translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    function triggerCoinSplashAnimation() {
+      const overlay = document.getElementById('coin-animation-overlay');
+      const coin = document.getElementById('animated-coin');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+
+      coin.classList.remove('animate-coin-drop');
+      void coin.offsetWidth;
+      coin.classList.add('animate-coin-drop');
+
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      }, 1350);
+    }
+
+    function addActivityLog(text, type = 'info') {
+      const now = new Date();
+      const timeStr = `Hoje, ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      state.activityLogs.unshift({
+        id: 'log-' + Date.now(),
+        time: timeStr,
+        type,
+        text
+      });
+    }
+
+    function formatCurrentDateTime() {
+      const now = new Date();
+      const day = String(now.getDate()).padStart(2, '0');
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const year = now.getFullYear();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      return `${day}/${month}/${year} às ${hours}:${minutes}`;
+    }
+
+    // ==================== NAVEGAÇÃO ENTRE ABAS (DESKTOP + MOBILE BOTTOM TAB BAR) ====================
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['fonte', 'realizados', 'painel', 'regras'].forEach(t => {
+        const viewEl = document.getElementById(`view-${t}`);
+        const deskNavEl = document.getElementById(`nav-desk-${t}`);
+        const mobNavEl = document.getElementById(`nav-mob-${t}`);
+
+        if (t === tabName) {
+          viewEl.classList.remove('hidden');
+          if (deskNavEl) {
+            deskNavEl.className = 'px-3.5 py-2 rounded-xl text-sm font-semibold transition-all bg-gold-500/20 text-gold-300 border border-gold-500/30 flex items-center gap-1.5';
+          }
+          if (mobNavEl) {
+            mobNavEl.classList.remove('text-pearl-200/75');
+            mobNavEl.classList.add('text-gold-300', 'bg-gold-500/15', 'border', 'border-gold-500/30');
+            const labelSpan = mobNavEl.querySelector('span:nth-child(2)');
+            if (labelSpan) labelSpan.classList.replace('font-medium', 'font-bold');
+          }
+        } else {
+          viewEl.classList.add('hidden');
+          if (deskNavEl) {
+            deskNavEl.className = 'px-3.5 py-2 rounded-xl text-sm font-medium text-pearl-200/80 hover:text-pearl-50 transition-all flex items-center gap-1.5';
+          }
+          if (mobNavEl) {
+            mobNavEl.classList.remove('text-gold-300', 'bg-gold-500/15', 'border', 'border-gold-500/30');
+            mobNavEl.classList.add('text-pearl-200/75');
+            const labelSpan = mobNavEl.querySelector('span:nth-child(2)');
+            if (labelSpan) labelSpan.classList.replace('font-bold', 'font-medium');
+          }
+        }
+      });
+
+      // Rola suavemente para o topo ao trocar de aba no mobile
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (tabName === 'fonte') renderFountainFeed();
+      if (tabName === 'realizados') renderFulfilledHistory();
+      if (tabName === 'painel') renderUserDashboard();
+    }
+
+    // ==================== CURADORIA ESTRITA DOS 4 DESEJOS NO FEED ====================
+
+    function getCuratedFourWishes() {
+      const activeWishes = state.wishes.filter(w => w.inactiveMonths < 6 && !w.fulfilled);
+
+      const zeroPool = activeWishes.filter(w => w.type === 'material' && w.raised === 0);
+      const halfPool = activeWishes.filter(w => w.type === 'material' && w.raised > 0 && (w.raised / w.goal) < 0.75);
+      const endPool = activeWishes.filter(w => w.type === 'material' && (w.raised / w.goal) >= 0.75);
+      const symbolicPool = activeWishes.filter(w => w.type === 'symbolic');
+
+      const idx = state.feedRotationIndex;
+      const pick = (pool, fallbackFilter) => {
+        if (pool.length > 0) return pool[idx % pool.length];
+        const fallback = activeWishes.filter(fallbackFilter);
+        return fallback.length > 0 ? fallback[idx % fallback.length] : activeWishes[0];
+      };
+
+      return [
+        { slotLabel: 'Zerado • Início', slotColor: 'bg-slate-500/25 text-slate-200 border-slate-400/35', wish: pick(zeroPool, w => w.type === 'material') },
+        { slotLabel: 'Perto da Metade', slotColor: 'bg-sky-500/25 text-sky-300 border-sky-400/35', wish: pick(halfPool, w => w.type === 'material') },
+        { slotLabel: 'Perto do Final', slotColor: 'bg-emerald-500/25 text-emerald-300 border-emerald-400/35', wish: pick(endPool, w => w.type === 'material') },
+        { slotLabel: 'Simbólico', slotColor: 'bg-purple-500/25 text-purple-300 border-purple-400/35', wish: pick(symbolicPool, w => true) }
+      ].filter(item => item.wish);
+    }
+
+    function rotateFountainFeed() {
+      state.feedRotationIndex += 1;
+      triggerCoinSplashAnimation();
+      renderFountainFeed();
+      showToast('Você jogou uma moeda simbólica e renovou os 4 desejos em destaque!', 'gold');
+    }
+
+    function renderFountainFeed() {
+      const grid = document.getElementById('fountain-feed-grid');
+      const curated = getCuratedFourWishes();
+
+      grid.innerHTML = curated.map(({ slotLabel, slotColor, wish }) => {
+        const impressions = calculateImpressions(wish);
+        const isSymbolic = wish.type === 'symbolic';
+        const pct = isSymbolic ? 100 : Math.min(100, Math.round((wish.raised / wish.goal) * 100));
+
+        return `
+          <article class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300">
+            <div>
+              <!-- Imagem Opcional -->
+              ${wish.image ? `
+                <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-night-900">
+                  <img src="${wish.image}" alt="${wish.title}" onerror="this.style.display='none'" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/30 to-transparent"></div>
+                  <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold backdrop-blur-md border ${slotColor}">
+                      ${slotLabel}
+                    </span>
+                  </div>
+                  <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-night-950/85 backdrop-blur-md border border-gold-500/30 text-[11px] text-gold-300 font-semibold">
+                    👁️ ${impressions.toLocaleString('pt-BR')}
+                  </div>
+                </div>
+              ` : `
+                <div class="px-4 sm:px-6 pt-4 sm:pt-5 flex flex-wrap items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold border ${slotColor}">
+                    ${slotLabel}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full bg-night-900 border border-gold-500/30 text-[11px] text-gold-300 font-semibold">
+                    👁️ ${impressions.toLocaleString('pt-BR')} imp.
+                  </span>
+                </div>
+              `}
+
+              <div class="p-4 sm:p-6 space-y-3.5 sm:space-y-4">
+                <!-- Autor e Categoria -->
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-7 h-7 rounded-full bg-gradient-to-br from-gold-400 to-amber-600 text-night-950 font-bold flex items-center justify-center text-xs shrink-0">
+                      ${wish.author.charAt(0).toUpperCase()}
+                    </div>
+                    <span class="font-medium text-pearl-200 truncate">${wish.author}</span>
+                    ${wish.isUserOwned ? '<span class="px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-300 text-[10px] font-bold shrink-0">Seu</span>' : ''}
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${isSymbolic ? 'bg-purple-500/20 text-purple-300' : 'bg-gold-500/15 text-gold-300'}">
+                    ${isSymbolic ? '✨ Simbólico' : '💰 Material'}
+                  </span>
+                </div>
+
+                <!-- Título e Texto -->
+                <div class="space-y-1.5 sm:space-y-2">
+                  <h4 class="font-serif text-base sm:text-xl font-bold text-pearl-50 leading-snug">
+                    ${wish.title}
+                  </h4>
+                  <p class="text-xs sm:text-sm text-pearl-200/80 leading-relaxed">
+                    ${wish.description}
+                  </p>
+                </div>
+
+                <!-- Selo de Realizado (para Simbólicos) -->
+                ${isSymbolic && wish.fulfilled ? `
+                  <div class="p-3.5 rounded-2xl bg-gradient-to-r from-gold-500/20 to-amber-500/10 border border-gold-400/50 space-y-1">
+                    <div class="text-xs font-bold text-gold-300 flex items-center gap-1.5">
+                      <span>✨ DESEJO SIMBÓLICO REALIZADO!</span>
+                    </div>
+                    <p class="text-xs text-pearl-100 italic">"${wish.fulfillmentNote}"</p>
+                  </div>
+                ` : ''}
+
+                <!-- Barra de Progresso (Materiais) ou Caixa de Esperança (Simbólicos) -->
+                ${!isSymbolic ? `
+                  <div class="p-3.5 rounded-2xl bg-night-950/75 border border-night-700/80 space-y-2">
+                    <div class="flex items-baseline justify-between gap-2 text-xs">
+                      <span class="text-pearl-200/75">Arrecadado: <strong class="text-emerald-400 text-sm">${formatBRL(wish.raised)}</strong></span>
+                      <span class="text-pearl-200/75">Meta: <strong class="text-pearl-50">${formatBRL(wish.goal)}</strong> (${pct}%)</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-night-800 overflow-hidden">
+                      <div class="h-full rounded-full bg-gradient-to-r from-gold-500 via-amber-300 to-emerald-400 transition-all duration-500" style="width: ${pct}%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-pearl-200/60">
+                      <span>${wish.donationsCount} doação(ões)</span>
+                      <span>Impulso autor: ${formatBRL(wish.authorSeedDonation)}</span>
+                    </div>
+                  </div>
+                ` : `
+                  <div class="p-3.5 rounded-2xl bg-purple-950/30 border border-purple-500/25 flex flex-wrap items-center justify-between gap-1 text-xs text-purple-200/90">
+                    <span>Pedido não financeiro</span>
+                    <span class="font-semibold">${wish.donationsCount} moeda(s) em apoio</span>
+                  </div>
+                `}
+              </div>
+            </div>
+
+            <!-- Rodapé de Interações Sociais e Doação (Mobile-First: Botões >= 44px e CTA full-width no mobile) -->
+            <div class="px-4 sm:px-6 pb-4 sm:pb-6 pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-t border-night-800/80">
+              <div class="grid grid-cols-3 sm:flex items-center gap-2">
+                <button onclick="toggleLike('${wish.id}')" class="min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition ${wish.likedByMe ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' : 'bg-night-800/90 hover:bg-night-700 text-pearl-200'}">
+                  <span>${wish.likedByMe ? '❤️' : '🤍'}</span>
+                  <span>${wish.likes}</span>
+                </button>
+                <button onclick="openCommentsModal('${wish.id}')" class="min-h-[44px] px-3 py-2 rounded-xl bg-night-800/90 hover:bg-night-700 text-pearl-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                  <span>💬</span>
+                  <span>${wish.comments.length}</span>
+                </button>
+                <button onclick="shareWish('${wish.id}')" class="min-h-[44px] px-3 py-2 rounded-xl bg-night-800/90 hover:bg-night-700 text-pearl-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition" title="Compartilhar (+55 impressões)">
+                  <span>🔗</span>
+                  <span>${wish.shares}</span>
+                </button>
+              </div>
+
+              <button onclick="openDonateModal('${wish.id}')" class="w-full sm:w-auto min-h-[46px] gold-gradient-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow">
+                <span>🪙 Doar / Jogar Moeda</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== INTERAÇÕES SOCIAIS (CURTIR, COMENTAR, COMPARTILHAR) ====================
+
+    function toggleLike(wishId) {
+      const wish = state.wishes.find(w => w.id === wishId);
+      if (!wish) return;
+      wish.likedByMe = !wish.likedByMe;
+      wish.likes += wish.likedByMe ? 1 : -1;
+      renderFountainFeed();
+      if (wish.likedByMe) {
+        showToast('Curtida registrada! O alcance deste desejo aumentou (+18 impressões).', 'gold');
+      }
+    }
+
+    function shareWish(wishId) {
+      const wish = state.wishes.find(w => w.id === wishId);
+      if (!wish) return;
+      wish.shares += 1;
+
+      const shareUrl = `${window.location.origin}${window.location.pathname}#desejo-${wish.id}`;
+      const tempInput = document.createElement('input');
+      tempInput.value = shareUrl;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        // Fallback silencioso
+      }
+      document.body.removeChild(tempInput);
+
+      renderFountainFeed();
+      showToast('Link copiado! Compartilhamento adicionou +55 impressões ao alcance.', 'success');
+    }
+
+    function openCommentsModal(wishId) {
+      const wish = state.wishes.find(w => w.id === wishId);
+      if (!wish) return;
+      state.selectedWishIdForComments = wishId;
+      document.getElementById('comments-wish-title').textContent = wish.title;
+      renderCommentsList(wish);
+      openModal('modal-comments');
+    }
+
+    function renderCommentsList(wish) {
+      const list = document.getElementById('comments-list');
+      if (wish.comments.length === 0) {
+        list.innerHTML = `<p class="text-xs text-pearl-200/60 text-center py-8">Nenhum comentário ainda. Seja o primeiro a enviar boas energias!</p>`;
+        return;
+      }
+      list.innerHTML = wish.comments.map(c => `
+        <div class="p-3 rounded-2xl bg-night-900/90 border border-night-700 space-y-1">
+          <div class="text-xs font-bold text-gold-300">${c.author}</div>
+          <p class="text-xs sm:text-sm text-pearl-100 leading-relaxed">${c.text}</p>
+        </div>
+      `).join('');
+    }
+
+    function submitComment(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-comment-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const wish = state.wishes.find(w => w.id === state.selectedWishIdForComments);
+      if (!wish) return;
+
+      wish.comments.push({ author: 'Você', text });
+      input.value = '';
+      renderCommentsList(wish);
+      renderFountainFeed();
+      showToast('Comentário publicado! Este desejo ganhou +35 impressões.', 'success');
+    }
+
+    // ==================== MECÂNICA DE DOAÇÃO MÚTUA (DAR PARA RECEBER) ====================
+
+    function openDonateModal(wishId) {
+      const wish = state.wishes.find(w => w.id === wishId);
+      if (!wish) return;
+      state.selectedWishIdForDonation = wishId;
+
+      document.getElementById('donate-wish-title').textContent = wish.title;
+      document.getElementById('donate-wish-author').textContent = `por ${wish.author}`;
+
+      const symNote = document.getElementById('donate-symbolic-note');
+      if (wish.type === 'symbolic') {
+        symNote.classList.remove('hidden');
+      } else {
+        symNote.classList.add('hidden');
+      }
+
+      setDonateAmount(5);
+      openModal('modal-donate');
+    }
+
+    function setDonateAmount(val) {
+      document.getElementById('donate-amount-input').value = val;
+      updateDonationPreview();
+    }
+
+    function updateDonationPreview() {
+      const val = parseFloat(document.getElementById('donate-amount-input').value) || 0;
+      const impressions = calculateInitialImpressionsFromDonation(val);
+      document.getElementById('donate-impressions-preview').textContent = `+${impressions.toLocaleString('pt-BR')} impressões`;
+    }
+
+    function confirmDonation() {
+      const amount = parseFloat(document.getElementById('donate-amount-input').value);
+      if (isNaN(amount) || amount < 1.00) {
+        showToast('O valor mínimo para jogar uma moeda na Fonte é R$ 1,00.', 'danger');
+        return;
+      }
+
+      const wish = state.wishes.find(w => w.id === state.selectedWishIdForDonation);
+      if (!wish) return;
+
+      let completedMaterialAutomatically = false;
+      if (wish.type === 'material') {
+        wish.raised = Number((wish.raised + amount).toFixed(2));
+
+        // Nos desejos materiais, o sistema registra como realizado automaticamente ao atingir 100% da meta
+        if (!wish.fulfilled && wish.raised >= wish.goal) {
+          wish.fulfilled = true;
+          wish.fulfilledBy = 'system';
+          wish.fulfilledAt = formatCurrentDateTime();
+          completedMaterialAutomatically = true;
+        }
+      }
+      wish.donationsCount += 1;
+      wish.inactiveMonths = 0;
+
+      const initialImpressions = calculateInitialImpressionsFromDonation(amount);
+      state.userCredits.push({
+        id: 'cred-' + Date.now(),
+        donatedAmount: amount,
+        initialImpressions
+      });
+      state.totalDonatedByUser = Number((state.totalDonatedByUser + amount).toFixed(2));
+
+      addActivityLog(
+        `Você doou ${formatBRL(amount)} para "${wish.title}" e ganhou 1 Crédito de Desejo (+${initialImpressions.toLocaleString('pt-BR')} impressões iniciais).`,
+        'donation'
+      );
+
+      if (completedMaterialAutomatically) {
+        addActivityLog(
+          `🤖 [Meta Batida 100%] O sistema registrou automaticamente o desejo material "${wish.title}" como REALIZADO e o moveu para o Histórico!`,
+          'info'
+        );
+      }
+
+      closeModal('modal-donate');
+      triggerCoinSplashAnimation();
+      updateHeaderAndStats();
+      renderFountainFeed();
+      if (state.activeTab === 'painel') renderUserDashboard();
+      if (state.activeTab === 'realizados') renderFulfilledHistory();
+
+      if (completedMaterialAutomatically) {
+        showToast(
+          `🎉 META BATIDA! Sua doação completou 100% de "${wish.title}" e o sistema o moveu para Desejos Realizados!`,
+          'success'
+        );
+      } else {
+        showToast(
+          `Doação de ${formatBRL(amount)} confirmada! +1 Crédito de Desejo (+${initialImpressions.toLocaleString('pt-BR')} impressões).`,
+          'success'
+        );
+      }
+    }
+
+    // ==================== PUBLICAÇÃO DE NOVO DESEJO ====================
+
+    function openCreateWishModal() {
+      const hasCredits = state.userCredits.length > 0;
+      const noCreditsBanner = document.getElementById('no-credits-banner');
+      const form = document.getElementById('create-wish-form');
+
+      if (!hasCredits) {
+        noCreditsBanner.classList.remove('hidden');
+        form.classList.add('hidden');
+      } else {
+        noCreditsBanner.classList.add('hidden');
+        form.classList.remove('hidden');
+        const nextCredit = state.userCredits[0];
+        document.getElementById('create-wish-boost-display').textContent =
+          `+${nextCredit.initialImpressions.toLocaleString('pt-BR')} impressões (${formatBRL(nextCredit.donatedAmount)})`;
+      }
+
+      openModal('modal-create-wish');
+    }
+
+    function toggleWishTypeFields() {
+      const selectedType = document.querySelector('input[name="wishType"]:checked').value;
+      const goalContainer = document.getElementById('wish-goal-container');
+      const symbolicBox = document.getElementById('symbolic-disclaimer-box');
+
+      if (selectedType === 'symbolic') {
+        goalContainer.classList.add('hidden');
+        symbolicBox.classList.remove('hidden');
+      } else {
+        goalContainer.classList.remove('hidden');
+        symbolicBox.classList.add('hidden');
+      }
+    }
+
+    function selectPresetImage(url) {
+      document.getElementById('wish-image-input').value = url;
+    }
+
+    function submitNewWish(e) {
+      e.preventDefault();
+      if (state.userCredits.length === 0) {
+        showToast('Você precisa doar pelo menos R$ 1,00 antes de publicar um desejo.', 'danger');
+        return;
+      }
+
+      const type = document.querySelector('input[name="wishType"]:checked').value;
+      const author = document.getElementById('wish-author-input').value.trim() || 'Viajante da Fonte';
+      const title = document.getElementById('wish-title-input').value.trim();
+      const description = document.getElementById('wish-desc-input').value.trim();
+      const image = document.getElementById('wish-image-input').value.trim();
+      const goal = type === 'material' ? Math.max(10, parseFloat(document.getElementById('wish-goal-input').value) || 100) : 0;
+
+      const consumedCredit = state.userCredits.shift();
+
+      const newWish = {
+        id: 'w-user-' + Date.now(),
+        type,
+        isUserOwned: true,
+        author,
+        title,
+        description,
+        image,
+        goal,
+        raised: 0.00,
+        authorSeedDonation: consumedCredit.donatedAmount,
+        likes: 1,
+        likedByMe: true,
+        shares: 0,
+        donationsCount: 0,
+        inactiveMonths: 0,
+        fulfilled: false,
+        fulfillmentNote: '',
+        comments: []
+      };
+
+      state.wishes.unshift(newWish);
+
+      addActivityLog(
+        `Você publicou o desejo ${type === 'symbolic' ? 'simbólico' : 'material'} "${title}" com impulso inicial de +${consumedCredit.initialImpressions.toLocaleString('pt-BR')} impressões.`,
+        'info'
+      );
+
+      document.getElementById('wish-title-input').value = '';
+      document.getElementById('wish-desc-input').value = '';
+      document.getElementById('wish-image-input').value = '';
+
+      closeModal('modal-create-wish');
+      updateHeaderAndStats();
+      triggerCoinSplashAnimation();
+      switchTab('fonte');
+      showToast('Seu desejo foi lançado nas águas da Fonte com sucesso!', 'success');
+    }
+
+    // ==================== PAINEL DO USUÁRIO: SAQUES, SIMULAÇÃO DE 6 MESES E SIMBÓLICOS ====================
+
+    function renderUserDashboard() {
+      updateHeaderAndStats();
+      const container = document.getElementById('my-wishes-list');
+      const myWishes = state.wishes.filter(w => w.isUserOwned);
+
+      if (myWishes.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full glass-card rounded-3xl p-8 text-center space-y-3">
+            <p class="text-sm text-pearl-200/80">Você ainda não possui desejos ativos na Fonte.</p>
+            <button onclick="openCreateWishModal()" class="min-h-[44px] gold-gradient-btn px-5 py-2.5 rounded-2xl text-xs font-bold">Lançar Meu Primeiro Desejo</button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = myWishes.map(wish => {
+          const isSymbolic = wish.type === 'symbolic';
+          const impressions = calculateImpressions(wish);
+          const canWithdraw = !isSymbolic && wish.raised >= MIN_WITHDRAWAL_AMOUNT;
+          const feeAmount = Number((wish.raised * WITHDRAWAL_FEE_RATE).toFixed(2));
+          const netAmount = Number((wish.raised - feeAmount).toFixed(2));
+
+          const monthsPct = Math.min(100, Math.round((wish.inactiveMonths / 6) * 100));
+          let inactivityBadge = `<span class="text-emerald-400 font-semibold">Ativo (${wish.inactiveMonths}m / 6m)</span>`;
+          let barColor = 'bg-emerald-400';
+
+          if (wish.inactiveMonths >= 5.5) {
+            inactivityBadge = `<span class="text-rose-400 font-bold">⚠️ Último Aviso (${wish.inactiveMonths}m / 6m)</span>`;
+            barColor = 'bg-rose-500';
+          } else if (wish.inactiveMonths >= 5) {
+            inactivityBadge = `<span class="text-orange-400 font-bold">⏳ Falta 1 mês (${wish.inactiveMonths}m / 6m)</span>`;
+            barColor = 'bg-orange-400';
+          } else if (wish.inactiveMonths >= 4) {
+            inactivityBadge = `<span class="text-amber-300 font-bold">🔔 1º Aviso (${wish.inactiveMonths}m / 6m)</span>`;
+            barColor = 'bg-amber-400';
+          }
+
+          return `
+            <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-4 sm:space-y-5 flex flex-col justify-between">
+              <div class="space-y-3.5 sm:space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold ${isSymbolic ? 'bg-purple-500/20 text-purple-300' : 'bg-gold-500/20 text-gold-300'}">
+                    ${isSymbolic ? '✨ Desejo Simbólico' : '💰 Desejo Material'}
+                  </span>
+                  <span class="text-xs text-gold-300 font-semibold">👁️ ${impressions.toLocaleString('pt-BR')} imp.</span>
+                </div>
+
+                <div>
+                  <h4 class="font-serif text-base sm:text-lg font-bold text-pearl-50 leading-snug">${wish.title}</h4>
+                  <p class="text-xs sm:text-sm text-pearl-200/75 mt-1 leading-relaxed">${wish.description}</p>
+                </div>
+
+                <!-- Área Específica: Saque (Material) vs Realização (Simbólico) -->
+                ${!isSymbolic ? `
+                  <div class="p-3.5 sm:p-4 rounded-2xl bg-night-950/85 border border-gold-500/25 space-y-3">
+                    ${wish.fulfilled ? `
+                      <div class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-xs text-emerald-200 flex items-center justify-between gap-2">
+                        <span>🤖 <strong>Meta 100% atingida!</strong> Concluído pelo sistema em ${wish.fulfilledAt}.</span>
+                      </div>
+                    ` : ''}
+                    <div class="grid grid-cols-3 gap-1.5 sm:gap-2 text-center">
+                      <div class="p-2 rounded-xl bg-night-900">
+                        <div class="text-[10px] text-pearl-200/60">Bruto</div>
+                        <div class="text-xs sm:text-sm font-bold text-pearl-50">${formatBRL(wish.raised)}</div>
+                      </div>
+                      <div class="p-2 rounded-xl bg-night-900">
+                        <div class="text-[10px] text-pearl-200/60">Taxa (8%)</div>
+                        <div class="text-xs sm:text-sm font-bold text-amber-300">- ${formatBRL(feeAmount)}</div>
+                      </div>
+                      <div class="p-2 rounded-xl bg-night-900">
+                        <div class="text-[10px] text-pearl-200/60">Líquido</div>
+                        <div class="text-xs sm:text-sm font-bold text-emerald-400">${formatBRL(netAmount)}</div>
+                      </div>
+                    </div>
+
+                    ${canWithdraw ? `
+                      <button onclick="requestWithdrawal('${wish.id}')" class="w-full min-h-[46px] gold-gradient-btn py-2.5 px-3 rounded-xl text-xs font-bold shadow">
+                        💸 Sacar ${formatBRL(netAmount)} &amp; Reiniciar 6 Meses
+                      </button>
+                    ` : `
+                      <div class="p-2.5 rounded-xl bg-night-900 border border-night-700 text-[11px] text-pearl-200/75 text-center leading-snug">
+                        🔒 Saque bloqueado: acumule pelo menos <strong>R$ 10,00</strong> (faltam ${formatBRL(Math.max(0, MIN_WITHDRAWAL_AMOUNT - wish.raised))}).
+                      </div>
+                    `}
+                  </div>
+                ` : `
+                  <div class="p-3.5 sm:p-4 rounded-2xl bg-purple-950/25 border border-purple-500/30 space-y-3">
+                    ${wish.fulfilled ? `
+                      <div class="space-y-1">
+                        <div class="text-xs font-bold text-gold-300">🙌 Confirmado por você em ${wish.fulfilledAt}</div>
+                        <p class="text-xs text-pearl-100 italic">"${wish.fulfillmentNote}"</p>
+                      </div>
+                    ` : `
+                      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <p class="text-xs text-purple-200/85">Este pedido se concretizou na sua vida?</p>
+                        <button onclick="openFulfillModal('${wish.id}')" class="w-full sm:w-auto min-h-[44px] gold-gradient-btn px-3.5 py-2 rounded-xl text-xs font-bold shrink-0">
+                          ✨ Marcar como Realizado
+                        </button>
+                      </div>
+                    `}
+                  </div>
+                `}
+              </div>
+
+              <!-- Simulador de Inatividade de 6 Meses (Botões com área de toque confortável >= 40px) -->
+              <div class="pt-3 border-t border-night-800 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
+                  <span class="text-pearl-200/70">Prazo sem atividade:</span>
+                  ${inactivityBadge}
+                </div>
+                <div class="w-full h-2 rounded-full bg-night-800 overflow-hidden">
+                  <div class="h-full ${barColor} transition-all duration-300" style="width: ${monthsPct}%"></div>
+                </div>
+                                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Renderizar Logs
+      const logList = document.getElementById('activity-log-list');
+      logList.innerHTML = state.activityLogs.map(log => `
+        <div class="p-3 rounded-2xl bg-night-900/80 border border-night-800 flex flex-col sm:flex-row sm:items-start justify-between gap-1 sm:gap-3 text-xs">
+          <span class="text-pearl-100 leading-relaxed">${log.text}</span>
+          <span class="text-[10px] text-pearl-200/50 shrink-0">${log.time}</span>
+        </div>
+      `).join('');
+    }
+
+    function requestWithdrawal(wishId) {
+      const wish = state.wishes.find(w => w.id === wishId);
+      if (!wish || wish.raised < MIN_WITHDRAWAL_AMOUNT) return;
+
+      const gross = wish.raised;
+      const fee = Number((gross * WITHDRAWAL_FEE_RATE).toFixed(2));
+      const net = Number((gross - fee).toFixed(2));
+
+      wish.raised = 0.00;
+      wish.inactiveMonths = 0;
+      state.totalWithdrawnNet = Number((state.totalWithdrawnNet + net).toFixed(2));
+
+      addActivityLog(
+        `Saque realizado em "${wish.title}": Bruto ${formatBRL(gross)} | Taxa Fonte (8%): ${formatBRL(fee)} | Líquido recebido: ${formatBRL(net)}. Contagem de 6 meses reiniciada!`,
+        'withdrawal'
+      );
+
+      renderUserDashboard();
+      renderFountainFeed();
+      showToast(`Saque de ${formatBRL(net)} processado (taxa de ${formatBRL(fee)} retida). Contador de 6 meses reiniciado!`, 'success');
+    }
+
+    function simulateInactivity(wishId, months) {
+      const wish = state.wishes.find(w => w.id === wishId);
+      if (!wish) return;
+
+      wish.inactiveMonths = months;
+
+      if (months === 4) {
+        const msg = `🔔 [Aviso 4 Meses] Seu desejo "${wish.title}" completou 4 meses sem doações ou saques.`;
+        addActivityLog(msg, 'warning');
+        showToast(msg, 'warning');
+      } else if (months === 5) {
+        const msg = `⏳ [Aviso 5 Meses] Falta apenas 1 mês para "${wish.title}" expirar por inatividade.`;
+        addActivityLog(msg, 'warning');
+        showToast(msg, 'warning');
+      } else if (months === 5.5) {
+        const msg = `⚠️ [Último Aviso - 5m 15d] Seu desejo "${wish.title}" será removido em 15 dias caso não receba atividade.`;
+        addActivityLog(msg, 'danger');
+        showToast(msg, 'danger');
+      } else if (months >= 6) {
+        const forfeitedBalance = wish.raised;
+        state.wishes = state.wishes.filter(w => w.id !== wishId);
+        const msg = `🚫 [Expirado - 6 Meses] "${wish.title}" foi removido da Fonte por inatividade. ${forfeitedBalance > 0 ? `O saldo condicionado de ${formatBRL(forfeitedBalance)} foi destinado à plataforma conforme contrato.` : ''}`;
+        addActivityLog(msg, 'danger');
+        showToast(msg, 'danger');
+      }
+
+      renderUserDashboard();
+      renderFountainFeed();
+    }
+
+    function openFulfillModal(wishId) {
+      const wish = state.wishes.find(w => w.id === wishId);
+      if (!wish) return;
+      state.selectedWishIdForFulfill = wishId;
+      document.getElementById('fulfill-wish-title').textContent = wish.title;
+      document.getElementById('fulfill-story-input').value = '';
+      openModal('modal-fulfill');
+    }
+
+    function confirmFulfillSymbolic(e) {
+      e.preventDefault();
+      const wish = state.wishes.find(w => w.id === state.selectedWishIdForFulfill);
+      if (!wish) return;
+
+      const story = document.getElementById('fulfill-story-input').value.trim();
+      if (!story) return;
+
+      wish.fulfilled = true;
+      wish.fulfilledBy = 'author';
+      wish.fulfilledAt = formatCurrentDateTime();
+      wish.fulfillmentNote = story;
+
+      addActivityLog(`🙌 Você marcou manualmente o desejo simbólico "${wish.title}" como REALIZADO e o moveu para o Histórico!`, 'info');
+      closeModal('modal-fulfill');
+      updateHeaderAndStats();
+      renderUserDashboard();
+      renderFountainFeed();
+      if (state.activeTab === 'realizados') renderFulfilledHistory();
+      showToast('Que alegria! Seu desejo simbólico foi registrado e movido para Realizados ✨', 'success');
+    }
+
+    // ==================== HISTÓRICO DE DESEJOS REALIZADOS ====================
+
+    function setFulfilledFilter(filter) {
+      state.fulfilledFilter = filter;
+      ['all', 'material', 'symbolic'].forEach(f => {
+        const btn = document.getElementById(`filter-hist-${f}`);
+        if (f === filter) {
+          btn.className = 'snap-start shrink-0 min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold bg-gold-500/20 text-gold-300 border border-gold-500/30 transition';
+        } else {
+          btn.className = 'snap-start shrink-0 min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold text-pearl-200/75 hover:text-pearl-50 transition';
+        }
+      });
+      renderFulfilledHistory();
+    }
+
+    function renderFulfilledHistory() {
+      const allFulfilled = state.wishes.filter(w => w.fulfilled);
+      const materialFulfilled = allFulfilled.filter(w => w.type === 'material');
+      const symbolicFulfilled = allFulfilled.filter(w => w.type === 'symbolic');
+      const totalRaisedInFulfilled = materialFulfilled.reduce((sum, w) => sum + w.raised, 0);
+
+      document.getElementById('hist-stat-total').textContent = allFulfilled.length;
+      document.getElementById('hist-stat-material').textContent = materialFulfilled.length;
+      document.getElementById('hist-stat-symbolic').textContent = symbolicFulfilled.length;
+      document.getElementById('hist-stat-raised').textContent = formatBRL(totalRaisedInFulfilled);
+
+      const filteredList = allFulfilled.filter(w => {
+        if (state.fulfilledFilter === 'material') return w.type === 'material';
+        if (state.fulfilledFilter === 'symbolic') return w.type === 'symbolic';
+        return true;
+      });
+
+      const grid = document.getElementById('fulfilled-wishes-grid');
+      if (filteredList.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full glass-card rounded-3xl p-10 text-center space-y-2">
+            <p class="text-pearl-200/80 text-sm">Nenhum desejo realizado encontrado neste filtro ainda.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filteredList.map(wish => {
+        const isMaterial = wish.type === 'material';
+        const impressions = calculateImpressions(wish);
+        const pct = isMaterial ? Math.min(100, Math.round((wish.raised / wish.goal) * 100)) : 100;
+
+        const validationBadge = isMaterial
+          ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200 text-[11px] font-bold">🤖 Concluído pelo Sistema — Meta 100%</span>`
+          : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-200 text-[11px] font-bold">🙌 Confirmado manualmente pelo Autor</span>`;
+
+        return `
+          <article class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between border border-emerald-500/30">
+            <div>
+              ${wish.image ? `
+                <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-night-900">
+                  <img src="${wish.image}" alt="${wish.title}" onerror="this.style.display='none'" class="w-full h-full object-cover object-center" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/35 to-transparent"></div>
+                  <div class="absolute top-3 left-3">
+                    <span class="px-3 py-1 rounded-full bg-emerald-500/90 text-night-950 text-[11px] font-extrabold shadow">
+                      ✅ REALIZADO
+                    </span>
+                  </div>
+                  <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-night-950/85 backdrop-blur-md border border-gold-500/30 text-[11px] text-gold-300 font-semibold">
+                    📅 ${wish.fulfilledAt || 'Concluído'}
+                  </div>
+                </div>
+              ` : `
+                <div class="px-4 sm:px-6 pt-4 sm:pt-5 flex flex-wrap items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full bg-emerald-500/90 text-night-950 text-[11px] font-extrabold">
+                    ✅ REALIZADO
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full bg-night-900 border border-gold-500/30 text-[11px] text-gold-300 font-semibold">
+                    📅 ${wish.fulfilledAt || 'Concluído'}
+                  </span>
+                </div>
+              `}
+
+              <div class="p-4 sm:p-6 space-y-3.5 sm:space-y-4">
+                <div>${validationBadge}</div>
+
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-7 h-7 rounded-full bg-gradient-to-br from-emerald-400 to-gold-400 text-night-950 font-bold flex items-center justify-center text-xs shrink-0">
+                      ${wish.author.charAt(0).toUpperCase()}
+                    </div>
+                    <span class="font-semibold text-pearl-100 truncate">${wish.author}</span>
+                    ${wish.isUserOwned ? '<span class="px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-300 text-[10px] font-bold shrink-0">Seu</span>' : ''}
+                  </div>
+                  <span class="text-pearl-200/65 shrink-0">👁️ ${impressions.toLocaleString('pt-BR')}</span>
+                </div>
+
+                <div class="space-y-1.5">
+                  <h4 class="font-serif text-base sm:text-xl font-bold text-pearl-50 leading-snug">${wish.title}</h4>
+                  <p class="text-xs sm:text-sm text-pearl-200/80 leading-relaxed">${wish.description}</p>
+                </div>
+
+                ${isMaterial ? `
+                  <div class="p-3.5 sm:p-4 rounded-2xl bg-emerald-950/30 border border-emerald-500/30 space-y-2">
+                    <div class="flex items-baseline justify-between gap-2 text-xs">
+                      <span class="text-emerald-200">Arrecadado: <strong class="text-emerald-400 text-sm">${formatBRL(wish.raised)}</strong></span>
+                      <span class="text-pearl-200/80">Meta: <strong>${formatBRL(wish.goal)}</strong> (${pct}%)</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-night-800 overflow-hidden">
+                      <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-gold-400" style="width: 100%"></div>
+                    </div>
+                    <p class="text-[11px] text-emerald-200/80">
+                      Validado automaticamente após ${wish.donationsCount} doação(ões) recebida(s).
+                    </p>
+                  </div>
+                ` : `
+                  <div class="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-purple-500/15 to-gold-500/15 border border-gold-400/40 space-y-1.5">
+                    <div class="text-xs font-bold text-gold-300">✨ Relato do Autor sobre a Realização:</div>
+                    <p class="text-xs sm:text-sm text-pearl-50 italic leading-relaxed">"${wish.fulfillmentNote}"</p>
+                  </div>
+                `}
+              </div>
+            </div>
+
+            <div class="px-4 sm:px-6 py-3 bg-night-950/60 border-t border-night-800/80 flex items-center justify-between text-xs text-pearl-200/75">
+              <div class="flex items-center gap-3">
+                <span>❤️ ${wish.likes}</span>
+                <button onclick="openCommentsModal('${wish.id}')" class="min-h-[36px] hover:text-gold-300 transition underline decoration-dotted">
+                  💬 ${wish.comments.length} comentário(s)
+                </button>
+              </div>
+              <span class="text-emerald-400 font-semibold">Arquivado</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== ATUALIZAÇÃO DE CONTADORES & MODAIS ====================
+
+    function updateHeaderAndStats() {
+      const creditsCount = state.userCredits.length;
+      document.getElementById('header-credits-pill').textContent = creditsCount;
+      const headerLabel = document.getElementById('header-credits-label');
+      if (headerLabel) {
+        headerLabel.textContent = creditsCount === 1 ? '1 desejo disponível' : `${creditsCount} desejos disponíveis`;
+      }
+
+      const fulfilledCount = state.wishes.filter(w => w.fulfilled).length;
+      document.getElementById('badge-desk-fulfilled').textContent = fulfilledCount;
+      document.getElementById('badge-mob-fulfilled').textContent = fulfilledCount;
+
+      const myWishes = state.wishes.filter(w => w.isUserOwned);
+      document.getElementById('badge-desk-my').textContent = myWishes.length;
+      document.getElementById('badge-mob-my').textContent = myWishes.length;
+
+      const accumulated = myWishes
+        .filter(w => w.type === 'material')
+        .reduce((acc, w) => acc + w.raised, 0);
+
+      document.getElementById('stat-credits').textContent = creditsCount;
+      document.getElementById('stat-accumulated').textContent = formatBRL(accumulated);
+      document.getElementById('stat-withdrawn').textContent = formatBRL(state.totalWithdrawnNet);
+      document.getElementById('stat-donated').textContent = formatBRL(state.totalDonatedByUser);
+
+      const nextBoostEl = document.getElementById('stat-next-boost');
+      if (creditsCount > 0) {
+        nextBoostEl.textContent = `Impulso: +${state.userCredits[0].initialImpressions.toLocaleString('pt-BR')} imp.`;
+      } else {
+        nextBoostEl.textContent = 'Doe R$ 1,00+ para ganhar 1';
+      }
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    window.addEventListener('click', (e) => {
+      ['modal-donate', 'modal-create-wish', 'modal-comments', 'modal-fulfill'].forEach(id => {
+        const modal = document.getElementById(id);
+        if (e.target === modal) closeModal(id);
+      });
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderAndStats();
+      renderFountainFeed();
+      renderFulfilledHistory();
+      renderUserDashboard();
+    });
+  </script>
+</body>
+</html>
